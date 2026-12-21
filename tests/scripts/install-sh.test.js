@@ -8,6 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
+const { isProcessRunning } = require('../lib/helpers/process-liveness');
 
 const SCRIPT = path.join(__dirname, '..', '..', 'install.sh');
 const CHILD_LIMITS = Object.freeze({ timeout: 10000, termGrace: 100, closeGrace: 500, maxBytes: 1024 * 1024 });
@@ -239,10 +240,8 @@ async function inertChild(runner, source, args = [], limits = FIXTURE_LIMITS) {
 async function assertGone(pid) {
   assert.ok(Number.isInteger(pid) && pid > 0, 'fixture must identify its owned process');
   for (let attempt = 0; attempt < 25; attempt++) {
-    try { process.kill(pid, 0); } catch (error) {
-      if (error.code === 'ESRCH') return;
-      throw error;
-    }
+    // A zombie (killed, not yet reaped by a container's PID 1) counts as gone.
+    if (!isProcessRunning(pid)) return;
     await new Promise(resolve => setTimeout(resolve, 20));
   }
   assert.fail(`owned fixture process ${pid} survived cleanup`);

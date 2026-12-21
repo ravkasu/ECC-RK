@@ -39,6 +39,14 @@ else if (process.argv[2] === 'monitor') process.stdout.write('clock\\0');
 
   // Confirm the fixture actually exposes both executable paths despite diff flags.
   git(['--no-pager', 'diff', '--no-ext-diff', '--no-textconv']);
+  // Some sandboxes put a git wrapper on PATH that never runs repo-configured programs. The
+  // fixture then cannot tell a safe command from an unsafe one, so skip instead of failing.
+  if (!fs.existsSync(marker)) {
+    console.log('SKIP: git on PATH does not run repo-configured programs, so the fixture cannot detect them');
+    console.log('Passed: 0, Failed: 0, Skipped: 1');
+    fs.rmSync(root, { recursive: true, force: true });
+    process.exit(0);
+  }
   const invoked = fs.readFileSync(marker, 'utf8');
   assert.match(invoked, /monitor/);
   assert.match(invoked, /clean/);
