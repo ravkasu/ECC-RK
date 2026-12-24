@@ -1,0 +1,353 @@
+{
+ "generated": "24 Dec 2026, 05:21 (snapshot)",
+ "projects": [
+  {
+   "name": "AIGodsStudio-new-YT-channel",
+   "note": null,
+   "badges": [
+    "python",
+    "no git"
+   ],
+   "agents": [
+    {
+     "name": "content pipeline",
+     "role": "Deliver",
+     "doing": "2 waiting for your approval, 4 approved, 4 uploaded",
+     "status": "needs"
+    },
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "CLAUDE.md ready: knows this project",
+     "status": "idle"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "No tests yet",
+     "status": "needs"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "Not under git: changes aren't tracked",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "1 login files in a folder with no git",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Active: changed 1 min ago",
+     "status": "working"
+    }
+   ],
+   "last": "files changed 1 min ago",
+   "score": 1
+  },
+  {
+   "name": "day-trader-skill",
+   "note": null,
+   "badges": [
+    "python",
+    "main"
+   ],
+   "agents": [
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "No CLAUDE.md: run codebase-onboarding once",
+     "status": "needs"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "13 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "5 uncommitted changes waiting for review",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "No login files in the top folder",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Quiet since 64 days ago",
+     "status": "idle"
+    }
+   ],
+   "remote": "Jakeschincariol/day-trader-skill",
+   "last": "64 days ago: The Trader skill v2: 11 day-trading skills",
+   "score": 1
+  },
+  {
+   "name": "DayTraderIdeas-groww",
+   "note": null,
+   "badges": [
+    "LIVE money",
+    "python",
+    "groww-setups"
+   ],
+   "agents": [
+    {
+     "name": "autotrade bot",
+     "role": "Trade",
+     "doing": "LIVE on Groww. 2026-12-24 10:45:20 no fresh breakout this bar (58 triggered today, 237 scanned)",
+     "status": "alert"
+    },
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "CLAUDE.md ready: knows this project",
+     "status": "idle"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "17 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "1 uncommitted changes waiting for review",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "No login files in the top folder",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Active: changed 19 h ago",
+     "status": "working"
+    }
+   ],
+   "remote": "ravkasu/DayTraderIdeas",
+   "last": "19 h ago: autotrade: whole-rupee stop and target (stop up, target down, qty resized; skip if roundin",
+   "score": 0
+  },
+  {
+   "name": "india-day-trader-skill",
+   "note": null,
+   "badges": [
+    "python",
+    "no git"
+   ],
+   "agents": [
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "CLAUDE.md ready: knows this project",
+     "status": "idle"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "12 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "Not under git: changes aren't tracked",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "No login files in the top folder",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Active: changed 1 min ago",
+     "status": "working"
+    }
+   ],
+   "last": "files changed 1 min ago",
+   "score": 1
+  },
+  {
+   "name": "marketingskills-RK",
+   "note": null,
+   "badges": [
+    "python",
+    "main"
+   ],
+   "agents": [
+    {
+     "name": "marketing-agent",
+     "role": "Grow",
+     "doing": "53 marketing skills on hand",
+     "status": "idle"
+    },
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "CLAUDE.md ready: knows this project",
+     "status": "idle"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "168 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "1 uncommitted changes waiting for review",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "No login files in the top folder",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Quiet since 27 days ago",
+     "status": "idle"
+    }
+   ],
+   "remote": "ravkasu/marketingskills-RK",
+   "last": "27 days ago: Merge pull request #1065 from lhymmEU/docs/aisa-mcp-quoting",
+   "score": 1
+  },
+  {
+   "name": "youtube-automation-ch1",
+   "note": null,
+   "badges": [
+    "python",
+    "main"
+   ],
+   "agents": [
+    {
+     "name": "content pipeline",
+     "role": "Deliver",
+     "doing": "11 waiting for your approval, 6 approved, 15 uploaded",
+     "status": "needs"
+    },
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "CLAUDE.md ready: knows this project",
+     "status": "idle"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "26 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "python-reviewer",
+     "role": "Review",
+     "doing": "23 uncommitted changes waiting for review",
+     "status": "needs"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "7 login files, kept out of git",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Quiet since unknown",
+     "status": "idle"
+    }
+   ],
+   "remote": "",
+   "last": "no commits yet",
+   "score": 1
+  },
+  {
+   "name": "youtube-channel-automation",
+   "note": null,
+   "badges": [
+    "node",
+    "master"
+   ],
+   "agents": [
+    {
+     "name": "planner",
+     "role": "Plan",
+     "doing": "No CLAUDE.md: run codebase-onboarding once",
+     "status": "needs"
+    },
+    {
+     "name": "tdd-guide",
+     "role": "Test",
+     "doing": "1 test files guard changes",
+     "status": "idle"
+    },
+    {
+     "name": "typescript-reviewer",
+     "role": "Review",
+     "doing": "Working tree clean",
+     "status": "idle"
+    },
+    {
+     "name": "security-reviewer",
+     "role": "Verify",
+     "doing": "No login files in the top folder",
+     "status": "idle"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Quiet since 34 days ago",
+     "status": "idle"
+    }
+   ],
+   "remote": "darkzOGx/youtube-automation-agent",
+   "last": "34 days ago: chore: release v2.12.0 with refreshed model catalog and docs",
+   "score": 1
+  },
+  {
+   "name": "loose pipeline files (top level)",
+   "note": "channels/, queue/ and shared/ sit at the top of claude-projects; they look like a second copy of the AIGodsStudio pipeline.",
+   "badges": [
+    "python",
+    "no git"
+   ],
+   "agents": [
+    {
+     "name": "content pipeline",
+     "role": "Deliver",
+     "doing": "3 waiting for your approval, 0 approved, 0 uploaded",
+     "status": "needs"
+    },
+    {
+     "name": "loop-operator",
+     "role": "Implement",
+     "doing": "Active: changed 1 min ago",
+     "status": "working"
+    }
+   ],
+   "last": "files changed 1 min ago",
+   "score": 1
+  }
+ ]
+}
