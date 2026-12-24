@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Assistants</title>
+<style>
+  :root { --bg:#faf9f7; --card:#fff; --ink:#1f1e1c; --quiet:#6e6c67; --line:#ebe8e2; --soft:#f6f4f0;
+          --red:#d64535; --redbg:#fdecea; --amber:#b7791f; --amberbg:#fdf3dc; --blue:#2f6fdf; --bluebg:#e8effd;
+          --green:#2f9e5b; --greenbg:#e5f5eb; --btn:#8b7355; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151413; --card:#1e1d1b; --ink:#eeece7; --quiet:#a19e97; --line:#2f2d2a; --soft:#252321;
+            --redbg:#3a1d1a; --amberbg:#3a2e15; --bluebg:#1a2540; --greenbg:#17301f; --btn:#a48a68; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:32px 32px 56px; }
+  header { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+  h1 { margin:0; font-size:28px; letter-spacing:-.01em; }
+  .sub { color:var(--quiet); margin-top:4px; }
+  .spacer { flex:1; }
+  .controls { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .switch { display:flex; gap:10px; align-items:center; cursor:pointer; user-select:none; }
+  .switch input { display:none; }
+  .switch i { width:44px; height:26px; border-radius:99px; background:var(--line); position:relative; transition:.2s; }
+  .switch i::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px #0003; transition:.2s; }
+  .switch input:checked + i { background:var(--btn); }
+  .switch input:checked + i::after { left:21px; }
+  .search { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:9px 12px; font:inherit; width:220px; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 26px; }
+  .chip { font-size:13.5px; padding:5px 12px; border-radius:99px; font-weight:500; }
+  .c-red { background:var(--redbg); color:var(--red); } .c-amber { background:var(--amberbg); color:var(--amber); }
+  .c-blue { background:var(--bluebg); color:var(--blue); } .c-green { background:var(--greenbg); color:var(--green); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
+          animation:rise .5s cubic-bezier(.2,.8,.2,1) both; transition:box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow:0 12px 30px #00000014; transform:translateY(-2px); }
+  @keyframes rise { from { opacity:0; transform:translateY(16px); } }
+  .thumb { text-decoration:none; height:120px; background:var(--soft); display:block; position:relative; overflow:hidden; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tile { width:100%; height:100%; display:grid; place-items:center; font-size:34px; font-weight:700; color:#fff; letter-spacing:.02em; }
+  .body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .title { font-size:19px; font-weight:650; margin:0; }
+  .pill { align-self:flex-start; font-size:13px; padding:3px 11px; border-radius:99px; display:inline-flex; gap:7px; align-items:center; font-weight:500; }
+  .pill b { width:8px; height:8px; border-radius:50%; background:currentColor; }
+  .pill.live b, .pill.work b { animation:pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity:.25; } }
+  .headline { font-size:17px; font-weight:600; margin:0; }
+  .detail { color:var(--quiet); font-size:14px; margin-top:-6px; }
+  .steps { display:flex; align-items:flex-start; margin:6px 0 2px; }
+  .step { flex:0 0 auto; width:96px; text-align:center; font-size:12.5px; color:var(--quiet); }
+  .step .n { width:30px; height:30px; border-radius:50%; margin:0 auto 6px; display:grid; place-items:center; font-weight:700; font-size:14px;
+             border:2px solid var(--line); color:var(--quiet); background:var(--card); }
+  .step.ok .n { background:var(--green); border-color:var(--green); color:#fff; }
+  .step.wait .n { background:var(--amber); border-color:var(--amber); color:#fff; }
+  .step.work .n { background:var(--blue); border-color:var(--blue); color:#fff; animation:ring 1.6s infinite; }
+  .step.alert .n { background:var(--red); border-color:var(--red); color:#fff; animation:ring 1.2s infinite; }
+  @keyframes ring { 0% { box-shadow:0 0 0 0 #2f6fdf55; } 100% { box-shadow:0 0 0 9px transparent; } }
+  .step.cur { color:var(--ink); font-weight:600; }
+  .bar { flex:1; height:2px; background:var(--line); margin-top:15px; }
+  .bar.done { background:var(--green); }
+  .rows { display:flex; flex-direction:column; gap:8px; }
+  .row { border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:14px; display:flex; gap:9px; align-items:flex-start; }
+  .row.wait { background:var(--amberbg); border-color:transparent; }
+  .row.alert { background:var(--redbg); border-color:transparent; }
+  .row .ic { width:18px; flex:0 0 18px; text-align:center; }
+  .row strong { font-weight:600; }
+  .btns { display:flex; gap:10px; margin-top:auto; padding-top:6px; }
+  .btn { flex:1; text-align:center; text-decoration:none; padding:11px 12px; border-radius:10px; font-weight:600; font-size:14.5px; }
+  .btn.main { background:var(--btn); color:#fff; }
+  .btn.alt { border:1px solid var(--line); color:var(--ink); }
+  .btn:hover { filter:brightness(1.07); }
+  .note { font-size:13px; color:var(--quiet); font-style:italic; }
+  body.focus .card.calm { display:none; }
+  footer { color:var(--quiet); font-size:12.5px; margin-top:28px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>My AI Assistants</h1>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="controls">
+      <label class="switch"><input type="checkbox" id="focus"><i></i>Show only things needing me</label>
+      <input class="search" id="search" type="search" placeholder="Search projects">
+    </div>
+  </header>
+  <div class="chips" id="chips"></div>
+  <main class="grid" id="grid"></main>
+  <footer id="foot"></footer>
+  <p style="font-size:12.5px"><a href="robots.html" style="color:var(--quiet)">Animated robot view</a></p>
+</div>
+<script>
+const NICE = {
+  'DayTraderIdeas-groww': 'Day Trader Ideas · Groww',
+  'AIGodsStudio-new-YT-channel': 'AI Gods Studio · YouTube',
+  'day-trader-skill': 'Day Trader Skill',
+  'india-day-trader-skill': 'India Day Trader Skill',
+  'marketingskills-RK': 'Marketing Skills',
+  'youtube-automation-ch1': 'Itscrazyworldtour · YouTube',
+  'youtube-channel-automation': 'YouTube Automation Agent',
+  'loose pipeline files (top level)': 'Loose pipeline files',
+  'freellmapi': 'FreeLLMAPI'
+};
+const TILE = ['#8b7355', '#4f7cac', '#5c946e', '#b5654a', '#7a6aa8', '#3f8f8c', '#a8873f', '#6b7280'];
+const STEPS = [['Build', ['Plan', 'Test', 'Implement']], ['Check', ['Review', 'Verify']], ['Ship', ['Deliver', 'Trade', 'Grow']]];
+const RANK = { alert: 0, needs: 1, working: 2, idle: 3 };
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const worst = list => list.reduce((w, a) => RANK[a.status] < RANK[w] ? a.status : w, 'idle');
+const httpsOnly = u => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(u) ? u : null;
+
+function card(p, i) {
+  const status = worst(p.agents);
+  const live = p.badges.includes('LIVE money');
+  const c = el('article', 'card' + (status === 'idle' ? ' calm' : ''));
+  c.style.animationDelay = (i * 60) + 'ms';
+  c.dataset.q = (p.name + ' ' + (NICE[p.name] || '')).toLowerCase();
+  const repo = p.remote ? httpsOnly('https://github.com/' + p.remote) : null;
+
+  const th = el(repo ? 'a' : 'div', 'thumb');
+  const tile = el('div', 'tile', (NICE[p.name] || p.name).split(/[\s·-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(''));
+  tile.style.background = TILE[i % TILE.length];
+  if (repo) {
+    th.href = repo; th.target = '_blank'; th.rel = 'noopener';
+    const img = new Image();
+    img.alt = p.remote + ' on GitHub';
+    img.src = 'https://opengraph.githubassets.com/1/' + p.remote;
+    img.onerror = () => img.replaceWith(tile);
+    th.append(img);
+  } else th.append(tile);
+  c.append(th);
+
+  const b = el('div', 'body');
+  b.append(el('h2', 'title', NICE[p.name] || p.name));
+  const waits = p.agents.filter(a => a.status === 'needs').length;
+  const [pc, pt] = live ? ['c-red live', 'Live trading (real money)']
+    : status === 'alert' ? ['c-red', 'Needs action']
+    : waits ? ['c-amber', waits + (waits === 1 ? ' thing needs you' : ' things need you')]
+    : status === 'working' ? ['c-blue work', 'Active']
+    : ['c-green', 'All quiet'];
+  const pill = el('span', 'pill ' + pc); pill.prepend(el('b')); pill.append(pt); b.append(pill);
+
+  const lead = p.agents.find(a => a.status === 'alert') || p.agents.find(a => a.name === 'content pipeline')
+    || p.agents.find(a => a.status === 'needs') || p.agents.find(a => a.status === 'working') || p.agents[0];
+  const bot = lead.name === 'autotrade bot';
+  b.append(el('p', 'headline', bot ? 'Trading bot is ' + (live ? 'live and scanning the market' : 'paper trading') : lead.doing));
+  if (bot) b.append(el('div', 'detail', lead.doing.replace(/^(LIVE on Groww|Paper mode)\.\s*/, 'Last log: ')));
+  if (p.last) b.append(el('div', 'detail', p.last));
+  if (p.note) b.append(el('div', 'note', p.note));
+
+  const steps = el('div', 'steps');
+  STEPS.forEach(([label, roles], k) => {
+    const mine = p.agents.filter(a => roles.includes(a.role));
+    const s = mine.length ? worst(mine) : 'none';
+    const cls = { idle: 'ok', needs: 'wait', working: 'work', alert: 'alert', none: '' }[s];
+    const st = el('div', 'step ' + cls + (s !== 'idle' && s !== 'none' ? ' cur' : ''));
+    st.append(el('div', 'n', s === 'idle' ? '✓' : s === 'alert' ? '!' : String(k + 1)), document.createTextNode(label));
+    st.title = mine.map(a => a.name + ': ' + a.doing).join('\n') || 'Nothing on this step';
+    if (k) { const bar = el('div', 'bar' + (s === 'idle' ? ' done' : '')); steps.append(bar); }
+    steps.append(st);
+  });
+  b.append(steps);
+
+  const rows = el('div', 'rows');
+  const shown = p.agents.filter(a => (bot || a !== lead)  && a.name !== 'autotrade bot' && a.status !== 'idle').slice(0, 3);
+  if (!shown.length) shown.push(...p.agents.filter(a => a !== lead).slice(0, 2));
+  for (const a of shown) {
+    const r = el('div', 'row' + (a.status === 'needs' ? ' wait' : a.status === 'alert' ? ' alert' : ''));
+    r.append(el('span', 'ic', { needs: '⏳', alert: '⚠️', working: '⚡', idle: '✓' }[a.status]));
+    const t = el('span'); t.append(el('strong', null, a.name + ': '), document.createTextNode(a.doing));
+    r.append(t); rows.append(r);
+  }
+  b.append(rows);
+
+  if (repo) {
+    const btns = el('div', 'btns');
+    const a1 = el('a', 'btn main', 'Open on GitHub'); a1.href = repo;
+    const a2 = el('a', 'btn alt', 'Recent changes'); a2.href = repo + '/commits';
+    for (const a of [a1, a2]) { a.target = '_blank'; a.rel = 'noopener'; btns.append(a); }
+    b.append(btns);
+  }
+  c.append(b);
+  return c;
+}
+
+function render(d) {
+  const ps = [...d.projects].sort((a, b) => a.score - b.score || a.name.localeCompare(b.name));
+  const all = ps.flatMap(p => p.agents);
+  const n = s => all.filter(a => a.status === s).length;
+  document.getElementById('sub').textContent = 'Watching ' + ps.length + ' projects · updated ' + d.generated;
+  const chips = document.getElementById('chips'); chips.replaceChildren();
+  for (const [cls, txt] of [['c-red', '⚠ ' + n('alert') + ' needs action'], ['c-amber', '⏳ ' + n('needs') + ' waiting on you'],
+                            ['c-blue', '⚡ ' + n('working') + ' active'], ['c-green', '✓ ' + n('idle') + ' all good']])
+    chips.append(el('span', 'chip ' + cls, txt));
+  const g = document.getElementById('grid'); g.replaceChildren(...ps.map(card));
+  filter();
+  document.getElementById('foot').textContent = 'Statuses come from each project folder: git, tests, approval queues and the trading log.';
+}
+
+function filter() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  for (const c of document.querySelectorAll('.card')) c.style.display = !q || c.dataset.q.includes(q) ? '' : 'none';
+}
+
+async function load() {
+  for (const url of ['board.json', '/api/board']) {
+    try { const r = await fetch(url, { cache: 'no-store' }); if (r.ok) { render(await r.json()); if (url !== 'board.json' && !window.timer) window.timer = setInterval(load, 30000); return; } } catch (e) {}
+  }
+  document.getElementById('sub').textContent = 'No data found. Start the board with: python3 agent-board/serve.py';
+}
+document.getElementById('focus').addEventListener('change', e => document.body.classList.toggle('focus', e.target.checked));
+document.getElementById('search').addEventListener('input', filter);
+load();
+</script>
+</body>
+</html>
