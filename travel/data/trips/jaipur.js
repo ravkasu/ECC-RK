@@ -30,9 +30,24 @@ TRIPS.push({
   budget: [
     { id: 'stay', label: 'Heritage hotel', rate: 950, per: 'room-night', note: 'Bani Park and MI Road starting rate.' },
     { id: 'hawa', label: 'Hawa Mahal entry', rate: 100, per: 'person' },
-    { id: 'city', label: 'City Palace entry', rate: 200, to: 300, per: 'person' },
-    { id: 'amber', label: 'Amber Fort entry', rate: 200, per: 'person' },
-    { id: 'nahar', label: 'Nahargarh entry', rate: 100, per: 'person' }, { id: 'cab', label: 'Local cabs', rate: null, per: 'day' }],
+    { id: 'city', stop: 'citypalace', label: 'City Palace entry', rate: 200, to: 300, per: 'person' },
+    { id: 'amber', stop: 'amber', label: 'Amber Fort entry', rate: 200, per: 'person' },
+    { id: 'nahar', stop: 'nahargarh', label: 'Nahargarh entry', rate: 100, per: 'person' }, { id: 'cab', label: 'Local cabs', rate: null, per: 'day' }],
   pack: ['Cap', 'Walking shoes', 'Sunglasses'],
-  checks: ['State monument tickets doubled on 1 January 2026. The fees here are the new Indian-visitor rates as reported by Pinkcity Post.']
+  checks: ['State monument tickets doubled on 1 January 2026. The fees here are the new Indian-visitor rates as reported by Pinkcity Post.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 4, "last": "Amber Fort, then the airport"}, {"day": 2}],
+  longer: [
+    { after: 3, title: "Jaigarh, Jal Mahal and the bazaars", stops: [
+      {"id": "jaigarh", "name": "Jaigarh Fort", "sub": "Giant cannon above Amber", "dock": "Jaigarh", "cat": "places", "emoji": "🏰", "lat": 26.985, "lng": 75.8455, "scene": "fort", "caption": "Jaigarh Fort", "map": "Jaigarh Fort Jaipur", "notes": [{"h": "Pairs with Amber", "t": "It sits on the ridge above Amber Fort and has the best view of it."}]},
+      {"id": "albert", "name": "Albert Hall & Bapu Bazaar", "sub": "Museum and shopping", "dock": "Bazaars", "cat": "places", "emoji": "🛍️", "lat": 26.9118, "lng": 75.8195, "scene": "palace", "caption": "Albert Hall & Bapu Bazaar", "map": "Albert Hall Museum Jaipur", "notes": [{"h": "Evening", "t": "The museum is lit up after dark. Bapu Bazaar nearby is good for juttis and block prints."}]} ] },
+    { after: 3, title: "Pushkar lake and Ajmer", stops: [
+      {"id": "ajmer", "name": "Ajmer Sharif Dargah", "sub": "Sufi shrine", "dock": "Ajmer", "cat": "places", "emoji": "🕌", "lat": 26.4562, "lng": 74.6282, "scene": "monastery", "caption": "Ajmer Sharif Dargah", "map": "Ajmer Sharif Dargah", "notes": [{"h": "On the way", "t": "Cover your head, and leave large bags in the car."}]},
+      {"id": "pushkar", "name": "Pushkar Lake", "sub": "Ghats and the Brahma temple", "dock": "Pushkar", "cat": "places", "emoji": "🐪", "lat": 26.4875, "lng": 74.553, "scene": "ghats", "caption": "Pushkar Lake", "map": "Pushkar Lake", "notes": [{"h": "Holy lake", "badge": "About 3 hours each way", "t": "Take shoes off well before the ghats. The camel fair is in October or November."}]} ] },
+    { after: 3, title: "Chand Baori and Bhangarh", stops: [
+      {"id": "abhaneri", "name": "Chand Baori, Abhaneri", "sub": "Huge stepwell", "dock": "Chand Baori", "cat": "places", "emoji": "🪜", "lat": 27.0072, "lng": 76.6068, "scene": "ruins", "caption": "Chand Baori, Abhaneri", "map": "Chand Baori Abhaneri", "notes": [{"h": "Morning light", "t": "A deep stepwell with thousands of steps. Visitors look from the top level."}]},
+      {"id": "bhangarh", "name": "Bhangarh Fort", "sub": "Ruined town in the hills", "dock": "Bhangarh", "cat": "places", "emoji": "👻", "lat": 27.0962, "lng": 76.2857, "scene": "fort", "caption": "Bhangarh Fort", "map": "Bhangarh Fort", "notes": [{"h": "Daylight only", "t": "Entry is not allowed between sunset and sunrise."}]} ] },
+    { after: 3, title: "Ranthambore tiger safari", stops: [
+      {"id": "ranthambore", "name": "Ranthambore National Park", "sub": "Tigers and a hill fort", "dock": "Ranthambore", "cat": "places", "emoji": "🐅", "lat": 26.0173, "lng": 76.5026, "scene": "jungle", "caption": "Ranthambore National Park", "map": "Ranthambore National Park", "notes": [{"h": "Book the safari first", "badge": "Permits sell out", "t": "The main zones close from July to September. Stay the night before for a morning safari."}]} ] }
+  ]
 });

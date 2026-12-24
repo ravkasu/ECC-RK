@@ -94,10 +94,23 @@ TRIPS.push({
     { id: 'ferry1', label: 'Ferry, Port Blair to Havelock', rate: 1050, to: 1800, per: 'person' },
     { id: 'ferry2', label: 'Ferries, Havelock to Neil to Port Blair', rate: null, per: 'person' },
     { id: 'jail', label: 'Cellular Jail entry', rate: 30, to: 50, per: 'person' },
-    { id: 'boat', label: 'Elephant Beach speedboat', rate: 800, to: 1200, per: 'person' },
-    { id: 'snorkel', label: 'Guided snorkelling', rate: 1000, per: 'person' },
+    { id: 'boat', stop: 'elephant', label: 'Elephant Beach speedboat', rate: 800, to: 1200, per: 'person' },
+    { id: 'snorkel', stop: 'elephant', label: 'Guided snorkelling', rate: 1000, per: 'person' },
     { id: 'scuba', label: 'Intro scuba (3,500 to 6,500)', rate: null, per: 'person' }
   ],
   pack: ['Ferry QR passes saved offline', 'Reef-safe sunscreen', 'Water shoes', 'Dry bag for boat transfers', 'Motion-sickness tablets', 'Quick-dry shorts'],
-  checks: ['Nights 2 to 4 are on Havelock and Neil, but only Port Blair hotels are listed. Pick those stays before you book.', 'Port Blair was renamed Sri Vijaya Puram in 2024, so tickets may use either name.', 'Ferries can be cancelled in rough weather. Avoid a tight connection on Day 5.']
+  checks: ['Nights 2 to 4 are on Havelock and Neil, but only Port Blair hotels are listed. Pick those stays before you book.', 'Port Blair was renamed Sri Vijaya Puram in 2024, so tickets may use either name.', 'Ferries can be cancelled in rough weather. Avoid a tight connection on Day 5.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 3}],
+  longer: [
+    { after: 3, title: "Kalapathar sunrise and a dive", stops: [
+      {"id": "kalapathar", "name": "Kalapathar Beach", "sub": "Black rocks and sunrise", "dock": "Kalapathar", "cat": "places", "emoji": "🌄", "lat": 11.974, "lng": 93.012, "scene": "beach", "caption": "Kalapathar Beach", "map": "Kalapathar Beach Havelock", "notes": [{"h": "Sunrise side", "badge": "Go early", "t": "Havelock’s east coast faces the sunrise. First-time scuba sessions also run on this island, so keep the late morning for one."}]} ] },
+    { after: 4, title: "Slow day on Neil Island", stops: [
+      {"id": "laxmanpur", "name": "Laxmanpur & Bharatpur beaches", "sub": "Sunset and shallow reef", "dock": "Laxmanpur", "cat": "places", "emoji": "🏝️", "lat": 11.8475, "lng": 93.016, "scene": "reef", "caption": "Laxmanpur & Bharatpur beaches", "map": "Laxmanpur Beach Neil Island", "notes": [{"h": "Two beaches", "t": "Bharatpur is good for shallow snorkelling in the morning. Laxmanpur faces the sunset."}]} ] },
+    { after: 1, title: "Baratang limestone caves", stops: [
+      {"id": "baratang", "name": "Baratang limestone caves", "sub": "Mangrove boat and caves", "dock": "Baratang", "cat": "places", "emoji": "🦇", "lat": 12.09, "lng": 92.745, "scene": "backwater", "caption": "Baratang limestone caves", "map": "Baratang Island Limestone Caves", "notes": [{"h": "Very early start", "badge": "Full day", "t": "The road passes the Jarawa tribal reserve in a guarded convoy. Photos, stopping and any contact are illegal."}]} ] },
+    { after: 1, title: "Wandoor and Chidiya Tapu sunset", stops: [
+      {"id": "wandoor", "name": "Wandoor Beach", "sub": "Gate to the marine park", "dock": "Wandoor", "cat": "places", "emoji": "🐠", "lat": 11.595, "lng": 92.608, "scene": "reef", "caption": "Wandoor Beach", "map": "Wandoor Beach Andaman", "notes": [{"h": "Marine park boats", "t": "Boats to the Mahatma Gandhi Marine National Park islands leave from here. It is closed one day a week, so check first."}]},
+      {"id": "chidiya", "name": "Chidiya Tapu", "sub": "Birds and sunset point", "dock": "Chidiya Tapu", "cat": "places", "emoji": "🌅", "lat": 11.503, "lng": 92.703, "scene": "jungle", "caption": "Chidiya Tapu", "map": "Chidiya Tapu sunset point", "notes": [{"h": "Sunset", "t": "The southern tip of the main island, about an hour from Port Blair."}]} ] }
+  ]
 });

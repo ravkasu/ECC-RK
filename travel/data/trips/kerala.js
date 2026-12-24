@@ -29,5 +29,17 @@ TRIPS.push({
     { id: 'stay', label: 'Homestay', rate: 1000, per: 'room-night', note: 'Kochi and Munnar starting rate. A houseboat night costs more.' },
     { id: 'cab', label: 'Car with driver', rate: null, per: 'day' }, { id: 'boat', label: 'Shikara or houseboat', rate: null, per: 'group' }],
   pack: ['Light jacket', 'Umbrella', 'Motion-sickness tablets for the ghat road'],
-  checks: ['Day 5 needs a drive of roughly 80 km from Alleppey to the airport. Avoid an early flight.']
+  checks: ['Day 5 needs a drive of roughly 80 km from Alleppey to the airport. Avoid an early flight.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 3}],
+  longer: [
+    { after: 3, title: "Over the hills to Thekkady", stops: [
+      {"id": "thekkady", "name": "Periyar Lake, Thekkady", "sub": "Boat ride and spice gardens", "dock": "Thekkady", "cat": "places", "emoji": "🐘", "lat": 9.58, "lng": 77.175, "scene": "backwater", "caption": "Periyar Lake, Thekkady", "map": "Periyar Tiger Reserve Thekkady", "notes": [{"h": "Forest lake", "badge": "Book boats", "t": "Boat seats on the lake go quickly, so book ahead. Elephants are seen more often in the dry months."}]} ] },
+    { after: 4, title: "A beach day at Marari", stops: [
+      {"id": "marari", "name": "Marari Beach", "sub": "Quiet fishing beach", "dock": "Marari", "cat": "places", "emoji": "🏖️", "lat": 9.601, "lng": 76.2985, "scene": "beach", "caption": "Marari Beach", "map": "Marari Beach Kerala", "notes": [{"h": "Slow day", "t": "Close to Alleppey and much quieter. Check the flags before swimming."}]} ] },
+    { after: 4, title: "Athirappilly Falls, night near Kochi", stops: [
+      {"id": "athirappilly", "name": "Athirappilly Falls", "sub": "Kerala’s widest waterfall", "dock": "Athirappilly", "cat": "places", "emoji": "💦", "lat": 10.2851, "lng": 76.5698, "scene": "waterfall", "caption": "Athirappilly Falls", "map": "Athirappilly Water Falls", "notes": [{"h": "Best after rain", "t": "The path to the base is steep and wet. It is a short drive to Kochi airport from here."}]} ] },
+    { after: 1, title: "Mattancherry and a Kathakali evening", stops: [
+      {"id": "mattancherry", "name": "Mattancherry Palace & Jew Town", "sub": "Murals and spice shops", "dock": "Mattancherry", "cat": "places", "emoji": "🎭", "lat": 9.9583, "lng": 76.2593, "scene": "palace", "caption": "Mattancherry Palace & Jew Town", "map": "Mattancherry Palace Kochi", "notes": [{"h": "Second day in Kochi", "t": "See the palace murals and the synagogue lane, then a Kathakali show in Fort Kochi. The synagogue closes on Saturdays."}]} ] }
+  ]
 });

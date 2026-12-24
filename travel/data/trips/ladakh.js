@@ -29,5 +29,19 @@ TRIPS.push({
   plan: ['Fly to Leh and rest', 'Shanti Stupa and the bazaar', 'Thiksey and the Indus valley', 'Khardung La', 'Drive to Pangong, stay the night', 'Drive back to Leh', 'Morning flight home'],
   budget: [{ id: 'stay', label: 'Guesthouse or camp', rate: null, per: 'room-night' }, { id: 'cab', label: 'Car with driver', rate: null, per: 'day' }, { id: 'permit', label: 'Permits and fees', rate: null, per: 'person' }],
   pack: ['Down jacket and thermals', 'High-SPF sunscreen and lip balm', 'Copies of photo ID for permits', 'Reusable water bottle'],
-  checks: ['Flights leave Leh in the morning, so Day 6 brings you back to Leh the night before.', 'Road access is best from about June to September.', 'Prepaid SIMs from other states usually do not work in Ladakh. Carry a postpaid one.']
+  checks: ['Flights leave Leh in the morning, so Day 6 brings you back to Leh the night before.', 'Road access is best from about June to September.', 'Prepaid SIMs from other states usually do not work in Ladakh. Carry a postpaid one.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 4}],
+  longer: [
+    { after: 4, title: "Nubra Valley: Diskit and Hunder", stops: [
+      {"id": "diskit", "name": "Diskit Monastery", "sub": "Giant Maitreya Buddha", "dock": "Diskit", "cat": "places", "emoji": "🙏", "lat": 34.5415, "lng": 77.561, "scene": "monastery", "caption": "Diskit Monastery", "map": "Diskit Monastery", "notes": [{"h": "Over Khardung La", "t": "Continue down from the pass and stay in Nubra. A direct road leads on to Pangong."}]},
+      {"id": "hunder", "name": "Hunder sand dunes", "sub": "Cold desert and camels", "dock": "Hunder", "cat": "places", "emoji": "🐫", "lat": 34.583, "lng": 77.48, "scene": "peaks", "caption": "Hunder sand dunes", "map": "Hunder Sand Dunes Nubra", "notes": [{"h": "Sunset", "badge": "Permit needed", "t": "White sand below snowy ridges. Permits cover this area too."}]} ] },
+    { after: 3, title: "Sham Valley: Sangam and Alchi", stops: [
+      {"id": "sangamleh", "name": "Indus and Zanskar confluence", "sub": "Two colours of water", "dock": "Sangam", "cat": "places", "emoji": "🏞️", "lat": 34.165, "lng": 77.332, "scene": "backwater", "caption": "Indus and Zanskar confluence", "map": "Sangam Point Nimmu Ladakh", "notes": [{"h": "On the Srinagar road", "t": "Magnetic Hill and Gurudwara Pathar Sahib are on the same drive."}]},
+      {"id": "alchi", "name": "Alchi Monastery", "sub": "Thousand-year-old murals", "dock": "Alchi", "cat": "places", "emoji": "🖼️", "lat": 34.2235, "lng": 77.1755, "scene": "monastery", "caption": "Alchi Monastery", "map": "Alchi Monastery", "notes": [{"h": "No photos inside", "t": "The paintings are fragile, so keep to the marked rooms."}]} ] },
+    { after: 4, title: "Turtuk, back to Hunder", stops: [
+      {"id": "turtuk", "name": "Turtuk", "sub": "Balti village near the border", "dock": "Turtuk", "cat": "places", "emoji": "🍑", "lat": 34.847, "lng": 76.827, "scene": "terrace", "caption": "Turtuk", "map": "Turtuk Village", "notes": [{"h": "Apricots in summer", "badge": "Permit needed", "t": "A long drive along the Shyok. Carry original ID for the checkposts."}]} ] },
+    { after: 3, title: "Lamayuru and the moonland", stops: [
+      {"id": "lamayuru", "name": "Lamayuru Monastery", "sub": "Eroded yellow hills", "dock": "Lamayuru", "cat": "places", "emoji": "🌕", "lat": 34.283, "lng": 76.774, "scene": "monastery", "caption": "Lamayuru Monastery", "map": "Lamayuru Monastery", "notes": [{"h": "Long day from Leh", "badge": "About 3 hours each way", "t": "Stop for photos of the moonland from the road just before the village."}]} ] }
+  ]
 });

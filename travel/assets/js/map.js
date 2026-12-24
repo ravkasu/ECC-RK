@@ -26,7 +26,7 @@ window.TripMap = (() => {
   const icon = (html, size, anchor) => L.divIcon({ html, className: '', iconSize: size, iconAnchor: anchor });
 
   function create(el, { onTilesBlocked } = {}) {
-    const map = L.map(el, { zoomControl: false, center: [17, 82], zoom: 5, minZoom: 3, zoomSnap: tilesBlocked ? .25 : 1, worldCopyJump: true, zoomAnimation: !calm, fadeAnimation: !calm });
+    const map = L.map(el, { zoomControl: false, center: [17, 82], zoom: 5, minZoom: innerWidth > 640 ? 3 : 2, zoomSnap: tilesBlocked ? .25 : 1, worldCopyJump: true, zoomAnimation: !calm, fadeAnimation: !calm });
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Coastline GSHHG');
 
@@ -38,9 +38,10 @@ window.TripMap = (() => {
       L.rectangle(n.b, { ...land, fillColor: '#aad3df' }).addTo(map);
       n.p.forEach(p => L.polygon(p, land).addTo(map));
     });
+    map.on('zoomend', () => el.classList.toggle('far', map.getZoom() < 3.5)); // town names would pile up
     map.createPane('towns').style.zIndex = 160;
     const towns = L.layerGroup().addTo(map);
-    ['Delhi', 'Mumbai', 'Chennai', 'Kolkata', 'Bengaluru', 'Bhopal', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar', 'Vijayawada', 'Pune', 'Guwahati'].forEach(n => {
+    ['Delhi', 'Mumbai', 'Chennai', 'Kolkata', 'Bengaluru', 'Bhopal', 'Nagpur', 'Ahmedabad', 'Lucknow', 'Bhubaneswar', 'Vijayawada', 'Pune', 'Guwahati', 'Colombo', 'Bangkok', 'Singapore', 'Jakarta', 'Nairobi', 'Dubai'].forEach(n => {
       L.marker(SITE.cities[n] || SITE.origin.air, { icon: icon(`<div class="town">${n}</div>`, [0, 0], [3, 9]), pane: 'towns', interactive: false, keyboard: false }).addTo(towns);
     });
 
@@ -67,10 +68,11 @@ window.TripMap = (() => {
     }
     function vehicle(path, emoji, color, ms) {
       const marker = L.marker(path[path.length >> 1], { icon: icon(`<div class="vehicle" style="--c:${color}">${emoji}</div>`, [34, 34], [17, 17]), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(routes);
-      if (calm) return;
+      if (calm) return () => marker.remove();
       const seg = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1]));
       movers.push({ marker, path, seg, ms, total: seg.reduce((a, b) => a + b, 0) });
       if (!raf) raf = requestAnimationFrame(tick);
+      return () => { movers = movers.filter(x => x.marker !== marker); marker.remove(); };
     }
     function line(path, color, { weight = 5, dash, halo = true } = {}) {
       const under = halo && L.polyline(path, { weight: weight + 4, interactive: false }).addTo(routes);

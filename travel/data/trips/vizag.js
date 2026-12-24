@@ -30,5 +30,17 @@ TRIPS.push({
     { id: 'stay', label: 'Hotel', rate: 850, per: 'room-night', note: 'RK Beach and MVP Colony starting rate.' },
     { id: 'araku', label: 'Araku day trip', rate: null, per: 'group' }],
   pack: ['Jacket for Araku', 'Sunglasses', 'Shoes with grip for the caves'],
-  checks: ['Older guides still show the city airport. All scheduled flights now use Bhogapuram.']
+  checks: ['Older guides still show the city airport. All scheduled flights now use Bhogapuram.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 2}],
+  longer: [
+    { after: 3, title: "Yarada Beach and Dolphin’s Nose", stops: [
+      {"id": "yarada", "name": "Yarada Beach", "sub": "Beach between hills", "dock": "Yarada", "cat": "places", "emoji": "🏖️", "lat": 17.658, "lng": 83.27, "scene": "beach", "caption": "Yarada Beach", "map": "Yarada Beach Visakhapatnam", "notes": [{"h": "Rough water", "t": "Come for the view and the walk. Currents are strong here."}]},
+      {"id": "dolphin", "name": "Dolphin’s Nose lighthouse", "sub": "Headland over the harbour", "dock": "Dolphin’s Nose", "cat": "places", "emoji": "🗼", "lat": 17.677, "lng": 83.292, "scene": "cliff", "caption": "Dolphin’s Nose lighthouse", "map": "Dolphin Nose Lighthouse Visakhapatnam", "notes": [{"h": "Afternoon hours", "t": "The lighthouse opens to visitors for a short time in the afternoon. Carry ID."}]} ] },
+    { after: 3, title: "Simhachalam, Thotlakonda and Bheemili", stops: [
+      {"id": "simhachalam", "name": "Simhachalam Temple", "sub": "Hill temple of Narasimha", "dock": "Simhachalam", "cat": "places", "emoji": "🛕", "lat": 17.7664, "lng": 83.2505, "scene": "chariot", "caption": "Simhachalam Temple", "map": "Simhachalam Temple", "notes": [{"h": "Go early", "t": "The queue is shorter in the first hours after opening."}]},
+      {"id": "thotlakonda", "name": "Thotlakonda & Bheemili", "sub": "Buddhist hill and coast drive", "dock": "Bheemili", "cat": "places", "emoji": "🪷", "lat": 17.826, "lng": 83.411, "scene": "coast", "caption": "Thotlakonda & Bheemili", "map": "Thotlakonda Buddhist Complex", "notes": [{"h": "Coast road", "t": "The Buddhist ruins look over the sea. Carry on to Bheemili for the old Dutch cemetery."}]} ] },
+    { after: 3, title: "Lambasingi mist and Kothapalli falls", stops: [
+      {"id": "lambasingi", "name": "Lambasingi", "sub": "Cold hill village", "dock": "Lambasingi", "cat": "places", "emoji": "🌫️", "lat": 17.813, "lng": 82.493, "scene": "peaks", "caption": "Lambasingi", "map": "Lambasingi", "notes": [{"h": "Winter mornings", "badge": "Long drive", "t": "The mist is best at sunrise from November to January, so stay the night before or leave very early."}]} ] }
+  ]
 });

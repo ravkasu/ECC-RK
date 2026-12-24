@@ -30,5 +30,20 @@ TRIPS.push({
     { id: 'stay', label: 'Hostel or hotel', rate: 900, per: 'room-night', note: 'Baga and Calangute starting rate.' },
     { id: 'scooter', label: 'Scooter rental', rate: null, per: 'day' }, { id: 'sport', label: 'Water sports', rate: null, per: 'person' }],
   pack: ['Driving licence', 'Sunscreen', 'Sunglasses', 'Swimwear'],
-  checks: ['Goa has two airports, about 60 km apart by road. Check which one your ticket uses before booking a cab.', 'Beach shacks and water sports mostly stop during the monsoon, June to September.']
+  checks: ['Goa has two airports, about 60 km apart by road. Check which one your ticket uses before booking a cab.', 'Beach shacks and water sports mostly stop during the monsoon, June to September.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 2}],
+  longer: [
+    { after: 3, title: "South Goa: Palolem and Cabo de Rama", stops: [
+      {"id": "cabo", "name": "Cabo de Rama Fort", "sub": "Old fort on a headland", "dock": "Cabo de Rama", "cat": "places", "emoji": "🏰", "lat": 15.0885, "lng": 73.919, "scene": "fort", "caption": "Cabo de Rama Fort", "map": "Cabo de Rama Fort Goa", "notes": [{"h": "On the way south", "t": "Quiet walls above the sea. Carry water, as there is little shade."}]},
+      {"id": "palolem", "name": "Palolem Beach", "sub": "Calm crescent bay", "dock": "Palolem", "cat": "places", "emoji": "🛶", "lat": 15.01, "lng": 74.0232, "scene": "beach", "caption": "Palolem Beach", "map": "Palolem Beach Goa", "notes": [{"h": "Calmer water", "t": "Kayaks are easy here, and the bay suits children better than Baga."}]} ] },
+    { after: 3, title: "Dudhsagar Falls and a spice farm", stops: [
+      {"id": "dudhsagar", "name": "Dudhsagar Falls", "sub": "Four-tier waterfall", "dock": "Dudhsagar", "cat": "places", "emoji": "💦", "lat": 15.3144, "lng": 74.3143, "scene": "waterfall", "caption": "Dudhsagar Falls", "map": "Dudhsagar Falls", "notes": [{"h": "By forest jeep", "badge": "Full day", "t": "Jeeps leave from Kulem and usually stop during the monsoon. Book ahead in season."}]},
+      {"id": "spice", "name": "Spice farm, Ponda", "sub": "Lunch among the spice trees", "dock": "Spice farm", "cat": "places", "emoji": "🌿", "lat": 15.403, "lng": 74.017, "scene": "jungle", "caption": "Spice farm, Ponda", "map": "Spice plantation Ponda Goa", "notes": [{"h": "On the way back", "t": "Several farms near Ponda run a guided walk with a Goan lunch."}]} ] },
+    { after: 3, title: "Fontainhas and Divar Island", stops: [
+      {"id": "fontainhas", "name": "Fontainhas, Panaji", "sub": "Latin quarter lanes", "dock": "Fontainhas", "cat": "places", "emoji": "🎨", "lat": 15.4965, "lng": 73.8315, "scene": "stonetown", "caption": "Fontainhas, Panaji", "map": "Fontainhas Panaji", "notes": [{"h": "Morning walk", "t": "Painted houses, bakeries and small galleries. People live here, so ask before taking photos at doorways."}]},
+      {"id": "divar", "name": "Divar Island", "sub": "River island by free ferry", "dock": "Divar", "cat": "places", "emoji": "⛴️", "lat": 15.522, "lng": 73.9, "scene": "church", "caption": "Divar Island", "map": "Divar Island Goa", "notes": [{"h": "Village roads", "t": "Cross from Old Goa by the river ferry and ride past fields and old houses."}]} ] },
+    { after: 3, title: "North to Arambol and Querim", stops: [
+      {"id": "arambol", "name": "Arambol Beach", "sub": "Sweet water lake and cliffs", "dock": "Arambol", "cat": "places", "emoji": "🥁", "lat": 15.6847, "lng": 73.7033, "scene": "beach", "caption": "Arambol Beach", "map": "Arambol Beach Goa", "notes": [{"h": "Evening", "t": "Walk around the headland to the small freshwater lake, then stay for the sunset crowd."}]} ] }
+  ]
 });

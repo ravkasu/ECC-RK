@@ -29,5 +29,17 @@ TRIPS.push({
   plan: ['Arrive, bazaar and sunset climb', 'Stone Chariot and the Royal Centre', 'Across the river, then home'],
   budget: [{ id: 'train', label: 'Train or bus, return', rate: null, per: 'person' }, { id: 'stay', label: 'Guesthouse', rate: null, per: 'room-night' }, { id: 'auto', label: 'Auto for the day', rate: null, per: 'day' }, { id: 'entry', label: 'Monument tickets', rate: null, per: 'person' }],
   pack: ['Hat', 'Two litres of water a day', 'Shoes with grip', 'Torch'],
-  checks: ['March to May is very hot. November to February is the comfortable season.']
+  checks: ['March to May is very hot. November to February is the comfortable season.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 3, "last": "Stone Chariot, Royal Centre, then home"}],
+  longer: [
+    { after: 2, title: "Daroji bears and the Tungabhadra dam", stops: [
+      {"id": "daroji", "name": "Daroji Sloth Bear Sanctuary", "sub": "Bears from a watchtower", "dock": "Daroji", "cat": "places", "emoji": "🐻", "lat": 15.26, "lng": 76.58, "scene": "jungle", "caption": "Daroji Sloth Bear Sanctuary", "map": "Daroji Sloth Bear Sanctuary", "notes": [{"h": "Afternoon visit", "t": "Bears usually come out late in the day. Carry binoculars."}]},
+      {"id": "tbdam", "name": "Tungabhadra Dam", "sub": "Reservoir and gardens", "dock": "TB Dam", "cat": "places", "emoji": "🌊", "lat": 15.264, "lng": 76.337, "scene": "backwater", "caption": "Tungabhadra Dam", "map": "Tungabhadra Dam", "notes": [{"h": "Near Hosapete", "t": "Good at sunset, with a garden below the wall."}]} ] },
+    { after: 2, title: "Badami caves and Pattadakal", stops: [
+      {"id": "badami", "name": "Badami cave temples", "sub": "Red cliffs over a lake", "dock": "Badami", "cat": "places", "emoji": "🪨", "lat": 15.9186, "lng": 75.684, "scene": "boulders", "caption": "Badami cave temples", "map": "Badami Cave Temples", "notes": [{"h": "Stay the night", "badge": "About 3 hours’ drive", "t": "The caves glow late in the day. Keep food hidden from the monkeys."}]},
+      {"id": "pattadakal", "name": "Pattadakal", "sub": "World Heritage temples", "dock": "Pattadakal", "cat": "places", "emoji": "🛕", "lat": 15.9483, "lng": 75.816, "scene": "chariot", "caption": "Pattadakal", "map": "Pattadakal", "notes": [{"h": "Close to Badami", "t": "Temples in both northern and southern styles stand side by side."}]} ] },
+    { after: 2, title: "Aihole, then back to Hampi", stops: [
+      {"id": "aihole", "name": "Aihole", "sub": "Early Chalukya temples", "dock": "Aihole", "cat": "places", "emoji": "🏛️", "lat": 16.0195, "lng": 75.882, "scene": "ruins", "caption": "Aihole", "map": "Durga Temple Aihole", "notes": [{"h": "Best with Badami", "t": "More than a hundred early temples are spread around one village."}]} ] }
+  ]
 });

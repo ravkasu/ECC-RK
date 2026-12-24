@@ -13,15 +13,34 @@
 
   // ---------- saved choices (this browser only) ----------
   const KEY = 'hydtrips.v1';
-  const store = { people: 2, hearts: [], start: {}, rates: {}, ticks: {}, mine: [], draft: null, compare: ['andaman', 'goa', 'kerala'] };
+  const store = { people: 2, hearts: [], start: {}, rates: {}, ticks: {}, days: {}, mine: [], draft: null, compare: ['andaman', 'goa', 'kerala'] };
   try { Object.assign(store, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* first visit, or storage is off */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* still works, just not remembered */ } };
 
+  const isAbroad = t => !!t.visa;
   const all = () => [...TRIPS, ...store.mine];
   const find = id => all().find(t => t.id === id);
   const short = t => t.short || t.name;
   const airAt = t => t.paths?.flight || t.paths?.train?.to || [t.stops.at(-1).lat, t.stops.at(-1).lng];
   const distance = t => TripMap.km(origin.air, airAt(t));
+
+  // Trip length. Fewer days drop the days in `shorter`, more days bring in the ones in `longer`.
+  const least = t => t.days - (t.shorter?.length || 0), most = t => t.days + (t.longer?.length || 0);
+  const span = t => least(t) < most(t) ? `${least(t)} to ${most(t)} days` : plural(t.days, 'day');
+  function sized(t, want = store.days[t.id] ?? t.days) {
+    const n = Math.min(most(t), Math.max(least(t), want));
+    if (n === t.days || t.mine) return t;
+    const cut = (t.shorter || []).slice(0, Math.max(0, t.days - n)), add = (t.longer || []).slice(0, Math.max(0, n - t.days)), plan = [], stops = [], added = [];
+    const put = (title, list) => { plan.push(title); stops.push(...list.map(s => ({ ...s, day: plan.length }))); };
+    t.plan.forEach((title, i) => {
+      if (!cut.some(c => c.day === i + 1)) put(title, t.stops.filter(s => +s.day === i + 1));
+      add.filter(x => x.after === i + 1).forEach(x => { put(x.title, x.stops); added.push(plan.length); });
+    });
+    const last = cut.findLast(c => c.last)?.last; if (last) plan[plan.length - 1] = last;
+    const extra = add.flatMap(x => x.stops);
+    return { ...t, days: n, nights: n - 1, plan, stops, added, route: cut.findLast(c => c.route)?.route || t.route, mode: extra.length ? 'Plus ' + extra.map(s => s.dock).join(', ') : t.mode,
+      budget: t.budget.filter(r => !r.stop || stops.some(s => s.id === r.stop)) };
+  }
 
   let toastTimer;
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3200); }
@@ -138,7 +157,10 @@
   const wide = () => innerWidth > 640;
 
   // ---------- home ----------
-  const filt = { theme: 'all', q: '', sort: 'near' };
+  const filt = { scope: 'india', theme: 'all', q: '', sort: 'near' };
+  const tripCard = t => `<article class="trip">${pic(t)}${isAbroad(t) ? '<span class="vtag"><i class="bi bi-passport-fill"></i>Visa on arrival</span>' : ''}<button class="heart" type="button" data-heart="${esc(t.id)}" aria-pressed="${store.hearts.includes(t.id)}" aria-label="Save ${esc(t.name)}"><i class="bi bi-heart${store.hearts.includes(t.id) ? '-fill' : ''}"></i></button>
+        <h3><a href="#trip-${esc(t.id)}">${esc(t.name)}</a></h3><p>${esc(t.blurb)}</p><div class="facts"><span><i class="bi bi-calendar3"></i>${span(t)}</span><span><i class="bi bi-signpost-split-fill"></i>${distance(t).toLocaleString('en-IN')} km</span>${isAbroad(t) ? `<span><i class="bi bi-passport"></i>${esc(t.visa.fee)}</span>` : `<span><i class="bi bi-geo-alt-fill"></i>${plural(t.stops.length, 'stop')}</span>`}</div></article>`;
+  const toggleHeart = id => { store.hearts = store.hearts.includes(id) ? store.hearts.filter(x => x !== id) : [...store.hearts, id]; save(); };
   function home() {
     document.title = 'HydTrips';
     const chips = [['all', 'All trips', 'grid-fill'], ['beach', themes.beach, 'umbrella-fill'], ['hills', themes.hills, 'triangle-fill'], ['heritage', themes.heritage, 'bank2'], ['water', themes.water, 'water'], ['short', '4 days or less', 'calendar3'], ['saved', 'Saved', 'heart-fill']];
@@ -147,45 +169,58 @@
       <div class="hud"><div class="left">
         <div class="panel hero-title"><h1>Where to from Hyderabad?</h1><p>Pick a trip on the map to see its route, day plan, stops and budget.</p></div>
         <label class="pill"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search trips and places</span><input id="q" type="search" placeholder="Search trips, beaches, forts…" value="${esc(filt.q)}"></label>
+        <div class="scope" role="group" aria-label="Where"><button type="button" data-scope="india" aria-pressed="${filt.scope === 'india'}">In India</button><button type="button" data-scope="voa" aria-pressed="${filt.scope === 'voa'}"><i class="bi bi-passport-fill"></i> Visa on arrival</button></div>
         <div class="chips" role="group" aria-label="Filter trips">${chips.map(([k, l, i]) => `<button class="chip" type="button" data-theme="${k}" aria-pressed="${filt.theme === k}"><i class="bi bi-${i}"></i>${l}</button>`).join('')}</div>
       </div><div class="right">${layerBtn}</div></div>
       <nav class="dock" aria-label="Trips"></nav></section>
     <section class="band wide" id="list"><div class="head"><div><h2 id="count"></h2></div>
       <label class="fields"><span class="visually-hidden">Sort trips</span><select id="sort"><option value="near">Nearest first</option><option value="short">Shortest first</option><option value="name">A to Z</option></select></label></div>
-      <div class="trips"></div></section>
+      <p class="hint" id="scopeNote"></p><div class="trips"></div></section>
     <section class="blue band"><div class="wide"><div><h2>Going somewhere else?</h2><p>Type a city to get a route from Hyderabad, then add your own stops.</p></div>
       <div><form id="go"><label class="visually-hidden" for="city">City</label><input id="city" list="cityList" placeholder="Udaipur, Ooty, Shillong…" autocomplete="off"><button class="btnx">Build route</button></form><p id="goMsg" role="status"></p></div></div></section>${cityList()}`;
-    const m = startMap($('#map')); const marks = {};
+    const m = startMap($('#map')); const marks = {}, paths = {};
     all().forEach(t => {
       const a = airAt(t);
-      m.line(TripMap.arc(origin.air, a, t.paths?.via), '#1a73e8', { weight: 2.5, dash: '7 8', halo: false });
+      paths[t.id] = m.line(TripMap.arc(origin.air, a, t.paths?.via), '#1a73e8', { weight: 2.5, dash: '7 8', halo: false });
       marks[t.id] = L.marker(t.center || a, { icon: m.icon(`<div class="tripin${t.labelLeft ? ' flip' : ''}"><b>${Scenes.svg(t.scene)}</b>${esc(short(t))}</div>`, [0, 0], [0, 0]), title: t.name, alt: t.name, riseOnHover: true }).on('click', () => location.hash = 'trip-' + t.id).addTo(m.pins);
     });
     L.marker(origin.air, { icon: m.icon('<div class="pin" style="background:#202124"><span>🏠</span></div>', [36, 36], [18, 40]), title: 'Hyderabad', alt: 'Hyderabad', interactive: false, keyboard: false }).addTo(m.pins);
-    ['andaman', 'jaipur'].forEach((id, i) => { const t = find(id); if (t) m.vehicle(TripMap.arc(origin.air, airAt(t)), '✈️', '#1a73e8', 11000 + i * 2000); });
-    const frame = all().map(t => t.center || airAt(t)).concat([origin.air]);
-    m.fit(frame, wide() ? { tl: [innerWidth > 1000 ? 470 : 60, innerWidth > 1000 ? 50 : 250], br: [130, 100] } : { tl: [62, 190], br: [80, 100] }, false);
+    let planes = [];
+    const fly = () => {
+      planes.forEach(stop => stop());
+      planes = (filt.scope === 'voa' ? (wide() ? ['bali', 'zanzibar'] : []) : ['andaman', 'jaipur']).map(find).filter(Boolean).map((t, i) => m.vehicle(TripMap.arc(origin.air, airAt(t)), '✈️', '#1a73e8', 11000 + i * 2000));
+    };
+    fly();
+    const inScope = t => isAbroad(t) === (filt.scope === 'voa');
+    const frame = move => m.fit(all().filter(inScope).map(t => t.center || airAt(t)).concat([origin.air]), wide() ? { tl: [innerWidth > 1000 ? (filt.scope === 'voa' ? 330 : 470) : 60, innerWidth > 1000 ? 50 : 290], br: [130, 100] } : { tl: [62, 220], br: [80, 100] }, move);
+    frame(false);
 
     const draw = () => {
       const q = filt.q.trim().toLowerCase();
-      const list = all().filter(t => (filt.theme === 'all' || (filt.theme === 'short' ? t.days <= 4 : filt.theme === 'saved' ? store.hearts.includes(t.id) : t.themes.includes(filt.theme))) &&
-        (!q || [t.name, short(t), t.blurb, ...t.stops.filter(s => s.id !== 'hyd').map(s => s.name + ' ' + (s.sub || ''))].join(' ').toLowerCase().includes(q)))
+      const list = all().filter(t => (q || filt.theme === 'saved' || inScope(t)) && (filt.theme === 'all' || (filt.theme === 'short' ? least(t) <= 4 : filt.theme === 'saved' ? store.hearts.includes(t.id) : t.themes.includes(filt.theme))) &&
+        (!q || [t.name, short(t), t.blurb, ...t.stops.filter(s => s.id !== 'hyd').concat((t.longer || []).flatMap(x => x.stops)).map(s => s.name + ' ' + (s.sub || ''))].join(' ').toLowerCase().includes(q)))
         .sort({ near: (a, b) => distance(a) - distance(b), short: (a, b) => a.days - b.days, name: (a, b) => a.name.localeCompare(b.name) }[filt.sort]);
-      $('#count').textContent = list.length ? `${plural(list.length, 'trip')} ready to open` : 'No matching trips';
-      $('.trips').innerHTML = list.map(t => `<article class="trip">${pic(t)}<button class="heart" type="button" data-heart="${esc(t.id)}" aria-pressed="${store.hearts.includes(t.id)}" aria-label="Save ${esc(t.name)}"><i class="bi bi-heart${store.hearts.includes(t.id) ? '-fill' : ''}"></i></button>
-        <h3><a href="#trip-${esc(t.id)}">${esc(t.name)}</a></h3><p>${esc(t.blurb)}</p><div class="facts"><span><i class="bi bi-calendar3"></i>${plural(t.days, 'day')}</span><span><i class="bi bi-signpost-split-fill"></i>${distance(t).toLocaleString('en-IN')} km</span><span><i class="bi bi-geo-alt-fill"></i>${plural(t.stops.length, 'stop')}</span></div></article>`).join('') ||
+      $('#count').textContent = list.length ? `${plural(list.length, 'trip')} ${q || filt.theme === 'saved' ? 'found' : filt.scope === 'voa' ? 'with visa on arrival' : 'ready to open'}` : 'No matching trips';
+      $('.trips').innerHTML = list.map(tripCard).join('') ||
         `<div class="empty"><p>${filt.theme === 'saved' ? 'Tap the heart on a trip to keep it here.' : 'Nothing matches that search and filter.'}</p><button class="btnx mt-3" type="button" id="reset">Show all trips</button></div>`;
+      $('#scopeNote').innerHTML = filt.scope === 'voa' ? `For ordinary Indian passports, checked ${esc(VISA.checked)}. <a href="#visa">See the visa rules</a>` : '';
       $('.dock').innerHTML = list.map(t => `<button type="button" data-go="${esc(t.id)}">${esc(short(t))}<span style="font-weight:400">${plural(t.days, 'day')}</span></button>`).join('') || '<span class="p-2">No matching trips</span>';
-      Object.entries(marks).forEach(([id, k]) => k.getElement()?.firstChild.classList.toggle('off', !list.some(t => t.id === id)));
+      const everywhere = q || filt.theme === 'saved';
+      all().forEach(t => {
+        const on = list.includes(t), show = on || (!everywhere && inScope(t)), pin = marks[t.id].getElement();
+        if (pin) { pin.style.display = show ? '' : 'none'; pin.firstChild.classList.toggle('off', !on); }
+        paths[t.id].setStyle({ opacity: show ? 1 : 0 });
+      });
     };
     draw(); $('#sort').value = filt.sort;
     $('#q').addEventListener('input', e => { filt.q = e.target.value; draw(); });
     $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') $('#list').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
     $('#sort').addEventListener('change', e => { filt.sort = e.target.value; draw(); });
     view.onclick = e => {
-      const c = e.target.closest('[data-theme]'), h = e.target.closest('[data-heart]'), g = e.target.closest('[data-go]');
-      if (c) { filt.theme = c.dataset.theme; $$('[data-theme]', view).forEach(b => b.setAttribute('aria-pressed', b === c)); draw(); }
-      else if (h) { const id = h.dataset.heart; store.hearts = store.hearts.includes(id) ? store.hearts.filter(x => x !== id) : [...store.hearts, id]; save(); draw(); $(`[data-heart="${CSS.escape(id)}"]`)?.focus(); }
+      const sc = e.target.closest('[data-scope]'), c = e.target.closest('[data-theme]'), h = e.target.closest('[data-heart]'), g = e.target.closest('[data-go]');
+      if (sc) { filt.scope = sc.dataset.scope; $$('[data-scope]', view).forEach(b => b.setAttribute('aria-pressed', b === sc)); draw(); fly(); frame(true); }
+      else if (c) { filt.theme = c.dataset.theme; $$('[data-theme]', view).forEach(b => b.setAttribute('aria-pressed', b === c)); draw(); }
+      else if (h) { const id = h.dataset.heart; toggleHeart(id); draw(); $(`[data-heart="${CSS.escape(id)}"]`)?.focus(); }
       else if (g) location.hash = 'trip-' + g.dataset.go;
       else if (e.target.id === 'reset') { filt.theme = 'all'; filt.q = ''; $('#q').value = ''; $$('[data-theme]', view).forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === 'all')); draw(); }
     };
@@ -194,19 +229,22 @@
   const cityList = () => `<datalist id="cityList">${Object.keys(cities).map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
 
   // ---------- one trip ----------
-  function trip(id) {
-    const t = find(id); if (!t) return location.replace('#home');
+  function trip(id, zoomed = false) {
+    const base = find(id); if (!base) return location.replace('#home');
+    const t = sized(base), next = t.mine ? null : t.days < base.days ? base.shorter[base.days - t.days - 1] : base.longer?.[t.days - base.days];
+    const nextStops = next && (next.stops || base.stops.filter(s => +s.day === next.day)).map(s => s.name).join(' and ');
+    const stepper = `<span class="step" role="group" aria-label="Trip length"><button type="button" data-step="-1" aria-label="One day less" ${t.days <= least(base) ? 'disabled' : ''}><i class="bi bi-dash-lg"></i></button><b>${plural(t.days, 'day')}</b><button type="button" data-step="1" aria-label="One day more" ${t.days >= most(base) ? 'disabled' : ''}><i class="bi bi-plus-lg"></i></button></span>`;
     document.title = `${t.name} · HydTrips`;
     const cats = Object.keys(categories).filter(c => t.stops.some(s => s.cat === c));
     const stay = (t.budget || []).find(r => r.per === 'room-night' && r.rate);
     const dayOpen = d => { const s = store.start[t.id]; if (!s) return ''; const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd + d - 1).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
-    const others = TRIPS.filter(x => x.id !== t.id && x.themes.some(k => !t.themes.length || t.themes.includes(k))).sort((a, b) => Math.abs(a.days - t.days) - Math.abs(b.days - t.days)).slice(0, 3);
+    const others = TRIPS.filter(x => x.id !== t.id && isAbroad(x) === isAbroad(t) && x.themes.some(k => !t.themes.length || t.themes.includes(k))).sort((a, b) => Math.abs(a.days - t.days) - Math.abs(b.days - t.days)).slice(0, 3);
     let last = 0;
     view.innerHTML = `
     <section class="hero" aria-label="Trip map"><div class="map" id="map"></div>
       <div class="hud"><div class="left">
         <h1 class="visually-hidden">Hyderabad to ${esc(t.name)}</h1>
-        <div class="pill"><i class="bi bi-geo-alt-fill" style="color:var(--red)" aria-hidden="true"></i><label class="visually-hidden" for="dest">Destination</label><select id="dest">${all().map(x => `<option value="${esc(x.id)}" ${x.id === t.id ? 'selected' : ''}>Hyderabad → ${esc(short(x))}</option>`).join('')}</select><small>${t.days}D / ${t.nights}N</small></div>
+        <div class="pill"><i class="bi bi-geo-alt-fill" style="color:var(--red)" aria-hidden="true"></i><label class="visually-hidden" for="dest">Destination</label><select id="dest">${[['In India', x => !isAbroad(x) && !x.mine], ['Visa on arrival', isAbroad], ['Your trips', x => x.mine]].map(([g, f]) => { const l = all().filter(f); return l.length ? `<optgroup label="${g}">${l.map(x => `<option value="${esc(x.id)}" ${x.id === t.id ? 'selected' : ''}>Hyderabad → ${esc(short(x))}</option>`).join('')}</optgroup>` : ''; }).join('')}</select>${t.mine ? `<small>${t.days}D / ${t.nights}N</small>` : stepper}</div>
         <div class="chips" role="group" aria-label="Filter map pins"><button class="chip" type="button" data-cat="all" aria-pressed="true"><i class="bi bi-grid-fill"></i>All ${t.stops.length}</button>${cats.map(c => `<button class="chip" type="button" data-cat="${c}" aria-pressed="false"><i class="bi bi-${categories[c].icon}" style="color:${categories[c].color}"></i>${categories[c].label}</button>`).join('')}</div>
       </div><div class="right">
         <form class="pill citybox" id="go"><label class="visually-hidden" for="city">Another city from Hyderabad</label><input id="city" list="cityList" placeholder="Any other city…" style="width:150px" autocomplete="off"><button class="ico" aria-label="Build route"><i class="bi bi-search"></i></button></form>
@@ -218,11 +256,13 @@
       <div><span>Stay</span><b>${stay ? `From ${rupee(stay.rate)} a night` : 'No rate added yet'}</b><span>${stay ? 'Sample rate, not a live price' : 'Add yours in the budget'}</span></div>
       <div><span>Food</span><b>${esc(t.food[0])}</b><span>${esc(t.food[1])}</span></div>
       <div><span>Carry</span><b>${esc(t.gear[0])}</b><span>${esc(t.gear[1])}</span></div></div>
-      <div class="jump">${[['daysSec', 'Day plan'], ['placesSec', 'Places'], ['budgetSec', 'Budget'], ['packSec', 'Packing']].map(([i, l]) => `<button class="chip" type="button" data-jump="${i}">${l}</button>`).join('')}${t.mine ? `<button class="chip" type="button" id="edit"><i class="bi bi-pencil-fill"></i>Edit this trip</button>` : ''}</div></section>
+      <div class="jump">${[...(t.visa ? [['visaSec', 'Visa']] : []), ['daysSec', 'Day plan'], ['placesSec', 'Places'], ['budgetSec', 'Budget'], ['packSec', 'Packing']].map(([i, l]) => `<button class="chip" type="button" data-jump="${i}">${l}</button>`).join('')}${t.mine ? `<button class="chip" type="button" id="edit"><i class="bi bi-pencil-fill"></i>Edit this trip</button>` : ''}</div></section>
 
+    ${t.visa ? `<section class="band wide" id="visaSec" style="padding-bottom:0">${visaBox(t)}</section>` : ''}
     <section class="band wide" id="daysSec"><div class="head"><div><h2>${plural(t.days, 'day')}, start to finish</h2><p class="lead">${esc(t.blurb)}</p></div>
-      <div class="fields"><label>Start date <input type="date" id="start" value="${esc(store.start[t.id] || '')}"></label></div></div>
-      <div class="days">${t.plan.map((p, i) => `<div class="dayrow" style="--c:${TripMap.dayColor(i + 1)}"><div class="n"><b>Day ${i + 1}</b><span data-day="${i + 1}">${dayOpen(i + 1)}</span></div><div class="t"><h3>${esc(p)}</h3><div class="legs">${t.stops.filter(s => +s.day === i + 1).map(s => `<button type="button" data-id="${esc(s.id)}">${pic({ scene: s.scene })}<span><b>${esc(s.name)}</b><small>${esc(s.sub || categories[s.cat]?.label)}</small></span></button>`).join('')}</div></div></div>`).join('')}</div></section>
+      <div class="fields">${t.mine ? '' : `<div class="f">Trip length ${stepper}</div>`}<label>Start date <input type="date" id="start" value="${esc(store.start[t.id] || '')}"></label></div></div>
+      <div class="days">${t.plan.map((p, i) => `<div class="dayrow" style="--c:${TripMap.dayColor(i + 1)}"><div class="n"><b>Day ${i + 1}</b><span data-day="${i + 1}">${dayOpen(i + 1)}</span></div><div class="t"><h3>${esc(p)}${t.added?.includes(i + 1) ? '<em>Added day</em>' : ''}</h3><div class="legs">${t.stops.filter(s => +s.day === i + 1).map(s => `<button type="button" data-id="${esc(s.id)}">${pic({ scene: s.scene })}<span><b>${esc(s.name)}</b><small>${esc(s.sub || categories[s.cat]?.label)}</small></span></button>`).join('')}</div></div></div>`).join('')}</div>
+      ${next ? `<div class="oneMore"><div><b>Have one more day?</b><p>Add ${esc(nextStops)}.</p></div><button class="btnx main" type="button" data-step="1"><i class="bi bi-plus-lg"></i> Make it ${t.days + 1} days</button></div>` : ''}</section>
 
     <section class="soft band" id="placesSec"><div class="wide"><div class="head"><div><h2>Every stop, up close</h2><p class="lead">Open one for tips, prices and links. The map moves there too.</p></div>
       <label class="pill" style="box-shadow:none;border:1px solid var(--line)"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search stops</span><input id="pq" type="search" placeholder="Search stops"></label></div>
@@ -237,9 +277,18 @@
     const m = startMap($('#map')), pins = m.trip(t, esc, x => goStop(t, x));
     const local = t.stops.filter(s => TripMap.km([s.lat, s.lng], origin.air) > 60).map(s => [s.lat, s.lng]);
     const full = [origin.air, ...local], pad = wide() ? { tl: [60, 130], br: [90, 110] } : { tl: [40, 130], br: [70, 110] };
-    m.fit(full, pad, false);
-    let near = false;
-    $('#zoomBtn').addEventListener('click', e => { near = !near; m.fit(near ? local : full, pad); $('span', e.currentTarget).textContent = near ? 'Full route' : 'Zoom to stops'; $('i', e.currentTarget).className = 'bi bi-arrows-angle-' + (near ? 'expand' : 'contract'); });
+    let near = zoomed;
+    const zoom = move => { m.fit(near ? local : full, pad, move); $('#zoomBtn span').textContent = near ? 'Full route' : 'Zoom to stops'; $('#zoomBtn i').className = 'bi bi-arrows-angle-' + (near ? 'expand' : 'contract'); };
+    zoom(false);
+    $('#zoomBtn').addEventListener('click', () => { near = !near; zoom(true); });
+    // Changing the length redraws the page in place, with the map on the stops so new pins are easy to see.
+    const resize = (by, btn) => {
+      const spot = $$('[data-step]').indexOf(btn), top = scrollY, before = t.stops.map(s => s.id);
+      store.days[t.id] = t.days + by; save(); live.destroy(); trip(id, true); window.scrollTo(0, top);
+      const b = $$('[data-step]')[spot]; (b && !b.disabled ? b : $$('[data-step]').find(x => !x.disabled))?.focus({ preventScroll: true });
+      const now = sized(base).stops, fresh = now.filter(s => !before.includes(s.id)), gone = t.stops.filter(s => !now.some(x => x.id === s.id));
+      toast(`${plural(t.days + by, 'day')}. ${fresh.length ? 'Added ' + fresh.map(s => s.name).join(' and ') : 'Left out ' + gone.map(s => s.name).join(' and ')}.`);
+    };
 
     let cat = 'all';
     const cards = () => {
@@ -256,8 +305,9 @@
     $('#start').addEventListener('change', e => { store.start[t.id] = e.target.value; save(); $$('[data-day]').forEach(s => s.textContent = dayOpen(+s.dataset.day)); });
     $('#edit')?.addEventListener('click', () => { store.draft = JSON.parse(JSON.stringify(t.draft)); save(); location.hash = 'planner'; });
     view.onclick = e => {
-      const s = e.target.closest('[data-id]'), c = e.target.closest('[data-cat]'), j = e.target.closest('[data-jump]');
-      if (s) goStop(t, s.dataset.id);
+      const s = e.target.closest('[data-id]'), c = e.target.closest('[data-cat]'), st = e.target.closest('[data-step]'), j = e.target.closest('[data-jump]');
+      if (st) resize(+st.dataset.step, st);
+      else if (s) goStop(t, s.dataset.id);
       else if (c) { cat = c.dataset.cat; $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b === c)); cards(); }
       else if (j) $('#' + j.dataset.jump).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     };
@@ -282,19 +332,41 @@
     $('#budget').oninput = e => { const k = e.target.dataset.rate; if (!k) return; (store.rates[t.id] ||= {})[k] = e.target.value === '' ? null : Math.max(0, +e.target.value || 0); save(); sums(); };
   }
 
+  // ---------- visa ----------
+  const link = s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`;
+  function visaBox(t) {
+    const v = t.visa;
+    return `<div class="visa"><div><h2>Visa on arrival for Indian passports</h2><div class="vfacts"><div><span>Fee</span><b>${esc(v.fee)}</b></div><div><span>Stay</span><b>${esc(v.stay)}</b></div></div><p>${esc(v.feeNote)}</p>
+      <p class="${v.strict ? 'warn' : 'vtip'}">${v.strict ? '<b>Extra checks.</b> ' : ''}${esc(v.tip)}</p></div>
+      <div><h3>Have these ready</h3><ul>${v.need.map(n => `<li>${esc(n)}</li>`).join('')}</ul><p class="hint">Checked ${esc(v.checked)}. Rules change, so confirm before you book. Sources: ${v.sources.map(link).join(', ')}</p></div></div>`;
+  }
+  function visaPage() {
+    document.title = 'Visa on arrival · HydTrips';
+    const draw = () => {
+      view.innerHTML = `<section class="band wide"><h1 style="font-size:clamp(1.6rem,3.4vw,2.5rem)">Visa on arrival, from Hyderabad</h1><p class="lead">For ordinary Indian passports. Checked ${esc(VISA.checked)} against the ${link(VISA.list)}, last updated ${esc(VISA.list.updated)}. Rules change quickly, so confirm with the embassy and your airline before you pay.</p>
+        <div class="trips" style="margin-top:26px">${TRIPS.filter(isAbroad).map(tripCard).join('')}</div></section>
+      <section class="soft band"><div class="wide"><h2>What each one asks for</h2><div class="vgrid">${TRIPS.filter(isAbroad).map(t => `<article><h3>${esc(t.country)}</h3><p><b>${esc(t.visa.fee)}</b><br>${esc(t.visa.stay)}</p><ul>${t.visa.need.map(n => `<li>${esc(n)}</li>`).join('')}</ul>${t.visa.strict ? '<p class="warn">Indian passports get extra checks. The e-visa is safer.</p>' : ''}<p class="hint">${t.visa.sources.map(link).join(', ')}</p></article>`).join('')}</div></div></section>
+      <section class="band wide two"><div><h2>These are not visa on arrival</h2><p class="lead">People often assume they are. Sort these out differently.</p>${VISA.other.map(o => `<div class="vrow"><b>${esc(o.name)}</b><em>${esc(o.kind)}</em><p>${esc(o.t)} ${link(o)}</p></div>`).join('')}</div>
+        <div><h2>Also on the MEA list</h2><p class="lead">MEA lists these under visa on arrival too. Their conditions have not been checked here, and some apply only in limited cases.</p><p class="more">${VISA.more.map(esc).join(', ')}.</p></div></section>`;
+    };
+    draw();
+    view.onclick = e => { const h = e.target.closest('[data-heart]'); if (h) { toggleHeart(h.dataset.heart); draw(); $(`[data-heart="${CSS.escape(h.dataset.heart)}"]`)?.focus(); } };
+  }
+
   // ---------- compare ----------
   function compare() {
     document.title = 'Compare trips · HydTrips';
     const draw = () => {
-      const list = store.compare.map(find).filter(Boolean), far = Math.max(...list.map(distance), 1), long = Math.max(...list.map(t => t.days), 1);
+      const list = store.compare.map(find).filter(Boolean).map(t => sized(t)), far = Math.max(...list.map(distance), 1), long = Math.max(...list.map(t => t.days), 1);
       const row = (k, f) => `<div class="k">${k}</div>` + list.map(t => `<div>${f(t)}</div>`).join('');
       view.innerHTML = `<section class="band wide"><h1 style="font-size:clamp(2rem,4vw,2.8rem)">Compare trips</h1><p class="lead">Choose up to three.</p>
         <div class="chips my-3" style="flex-wrap:wrap" role="group" aria-label="Trips to compare">${all().map(t => `<button class="chip" type="button" data-cmp="${esc(t.id)}" aria-pressed="${store.compare.includes(t.id)}">${esc(short(t))}</button>`).join('')}</div>
         ${list.length ? `<div class="scroll"><div class="cmp" style="--n:${list.length}"><div class="k top"></div>${list.map(t => `<div class="top">${pic(t)}<a href="#trip-${esc(t.id)}">${esc(t.name)}</a></div>`).join('')}
-        ${row('Length', t => `<b>${plural(t.days, 'day')}</b><div class="meter"><i style="width:${t.days / long * 100}%"></i></div>`)}
+        ${row('Length', t => `<b>${plural(t.days, 'day')}</b>${t.mine ? '' : `Can be ${span(find(t.id))}`}<div class="meter"><i style="width:${t.days / long * 100}%"></i></div>`)}
         ${row('Straight line from Hyderabad', t => `<b>${distance(t).toLocaleString('en-IN')} km</b><div class="meter"><i style="width:${distance(t) / far * 100}%"></i></div>`)}
         ${row('Getting there', t => esc(t.mode))}
         ${row(`Cost so far, ${plural(store.people, 'traveller')}`, t => { const c = cost(t); return c.sum ? `<b>${rupee(c.sum)}</b>${c.missing.length ? 'Without ' + esc(c.missing.map(x => x.toLowerCase()).join(', ')) : 'Everything included'}` : 'No prices added yet'; })}
+        ${row('Visa, Indian passport', t => t.visa ? `<b>On arrival</b>${esc(t.visa.fee)}. ${esc(t.visa.stay)}` : t.mine ? 'Check before you book' : 'Not needed')}
         ${row('Good for', t => t.themes.map(k => themes[k]).join(', ') || 'Your own plan')}
         ${row('Food', t => esc(t.food.join('. ')))}${row('Main stops', t => t.stops.filter(s => s.cat === 'places').map(s => esc(s.name)).join('<br>'))}</div></div>` : '<div class="empty">Pick a trip above to start.</div>'}</section>`;
     };
@@ -375,14 +447,14 @@
   function foot() { $('#footTrips').innerHTML = all().map(t => `<a href="#trip-${esc(t.id)}">${esc(t.name)}</a>`).join(''); }
   function route() {
     modal.hide(); live?.destroy(); live = null; view.onclick = view.onchange = null;
-    const h = decodeURIComponent(location.hash.slice(1)) || 'home', key = h.startsWith('trip-') ? 'home' : ['compare', 'planner'].includes(h) ? h : 'home';
+    const h = decodeURIComponent(location.hash.slice(1)) || 'home', key = h.startsWith('trip-') ? 'home' : ['compare', 'planner', 'visa'].includes(h) ? h : 'home';
     $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
-    h.startsWith('trip-') ? trip(h.slice(5)) : h === 'compare' ? compare() : h === 'planner' ? planner() : home();
+    h.startsWith('trip-') ? trip(h.slice(5)) : h === 'compare' ? compare() : h === 'planner' ? planner() : h === 'visa' ? visaPage() : home();
   }
-  $('#people').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${plural(i + 1, 'traveller')}</option>`).join('');
+  $('#people').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1} ${i ? 'people' : 'person'}</option>`).join('');
   $('#people').value = store.people;
-  $('#people').addEventListener('change', e => { store.people = +e.target.value; save(); const t = find(location.hash.replace('#trip-', '')); if (t) drawBudget(t); else if (location.hash === '#compare') compare(); });
+  $('#people').addEventListener('change', e => { store.people = +e.target.value; save(); const t = find(location.hash.replace('#trip-', '')); if (t) drawBudget(sized(t)); else if (location.hash === '#compare') compare(); });
   addEventListener('hashchange', route);
   foot(); route();
 }

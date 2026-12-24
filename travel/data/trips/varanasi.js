@@ -32,5 +32,19 @@ TRIPS.push({
   plan: ['Fly in, evening aarti', 'Sunrise boat, temple and food walk', 'Sarnath, then the airport'],
   budget: [{ id: 'stay', label: 'Hotel', rate: null, per: 'room-night' }, { id: 'boat', label: 'Sunrise boat', rate: null, per: 'group' }, { id: 'auto', label: 'Autos and cabs', rate: null, per: 'day' }],
   pack: ['Slip-on shoes', 'Modest clothes for temples', 'Warm layer from December to January'],
-  checks: ['Winter fog can delay flights and trains in December and January.', 'During high river levels in the monsoon, boats stop and the lower steps are under water.']
+  checks: ['Winter fog can delay flights and trains in December and January.', 'During high river levels in the monsoon, boats stop and the lower steps are under water.'],
+  // Fewer days drop these days in order. More days add these in order, each placed after the numbered day.
+  shorter: [{"day": 3, "last": "Sunrise boat and temple, then the airport"}],
+  longer: [
+    { after: 2, title: "Ramnagar Fort and BHU", stops: [
+      {"id": "ramnagar", "name": "Ramnagar Fort", "sub": "Fort across the river", "dock": "Ramnagar", "cat": "places", "emoji": "🏰", "lat": 25.269, "lng": 83.022, "scene": "fort", "caption": "Ramnagar Fort", "map": "Ramnagar Fort Varanasi", "notes": [{"h": "Museum inside", "t": "Old cars, arms and an unusual clock. Try the lassi outside."}]},
+      {"id": "bhu", "name": "New Vishwanath Temple, BHU", "sub": "Temple in a green campus", "dock": "BHU", "cat": "places", "emoji": "🛕", "lat": 25.266, "lng": 82.988, "scene": "chariot", "caption": "New Vishwanath Temple, BHU", "map": "New Vishwanath Temple BHU", "notes": [{"h": "Afternoon", "t": "Quieter than the old city, and close to Assi Ghat."}]} ] },
+    { after: 2, title: "Ayodhya Ram Mandir", stops: [
+      {"id": "ayodhya", "name": "Ram Mandir, Ayodhya", "sub": "Temple and Saryu ghats", "dock": "Ayodhya", "cat": "places", "emoji": "🛕", "lat": 26.7956, "lng": 82.1943, "scene": "chariot", "caption": "Ram Mandir, Ayodhya", "map": "Shri Ram Janmabhoomi Mandir Ayodhya", "notes": [{"h": "Leave before dawn", "badge": "Long day", "t": "Phones and bags go in lockers. Stay the night if you want the evening aarti at the Saryu."}]} ] },
+    { after: 2, title: "Prayagraj and the Sangam", stops: [
+      {"id": "sangam", "name": "Triveni Sangam, Prayagraj", "sub": "Where the rivers meet", "dock": "Sangam", "cat": "places", "emoji": "🚣", "lat": 25.428, "lng": 81.885, "scene": "ghats", "caption": "Triveni Sangam, Prayagraj", "map": "Triveni Sangam Prayagraj", "notes": [{"h": "Boat to the Sangam", "badge": "About 2 to 3 hours each way", "t": "Agree the boat fare before you get in. Anand Bhavan is a good second stop."}]} ] },
+    { after: 2, title: "Chunar Fort and Vindhyachal", stops: [
+      {"id": "chunar", "name": "Chunar Fort", "sub": "Cliff fort on the Ganga", "dock": "Chunar", "cat": "places", "emoji": "🏯", "lat": 25.126, "lng": 82.878, "scene": "cliff", "caption": "Chunar Fort", "map": "Chunar Fort", "notes": [{"h": "On the way", "t": "Wide river views from the walls."}]},
+      {"id": "vindhyachal", "name": "Vindhyavasini Temple", "sub": "Hill-town shrine", "dock": "Vindhyachal", "cat": "places", "emoji": "🪔", "lat": 25.163, "lng": 82.507, "scene": "chariot", "caption": "Vindhyavasini Temple", "map": "Vindhyavasini Temple Vindhyachal", "notes": [{"h": "Avoid Navratri crowds", "t": "Very busy during both Navratri festivals."}]} ] }
+  ]
 });
