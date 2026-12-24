@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HydTrips</title>
+  <meta name="claude:search" content="Travel itinerary website for trips from Hyderabad. Browse eight trips on a live map, open one for its day-by-day plan, stops, budget calculator and packing list, compare trips side by side, or build your own route. Google Maps style with pins, animated vehicles and illustrated place cards. Also known as a trip planner or itinerary map.">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip" href="#home">Skip to trips</a>
+  <header class="site-nav">
+    <div class="wide">
+      <a href="#home" class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hyd<span>Trips</span></a>
+      <nav aria-label="Main">
+        <a href="#home" data-nav="home">Trips</a>
+        <a href="#compare" data-nav="compare">Compare</a>
+        <a href="#planner" data-nav="planner">Plan<span class="x"> your own</span></a>
+      </nav>
+      <label class="people"><i class="bi bi-people-fill" aria-hidden="true"></i><span class="visually-hidden">Travellers</span>
+        <select id="people"></select></label>
+    </div>
+  </header>
+
+  <main id="view"><p class="p-5 text-center">Loading the trips and map…</p></main>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div><a href="#home" class="brand"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hyd<span>Trips</span></a>
+        <p>Trip plans that all start in Hyderabad. Prices are estimates, so check live fares, ferry times and opening hours before you book.</p></div>
+      <nav aria-label="All trips" id="footTrips"></nav>
+      <nav aria-label="Tools"><a href="#compare">Compare trips</a><a href="#planner">Plan your own</a></nav>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="placeModal" tabindex="-1" aria-labelledby="mTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header">
+        <span class="dot" id="mDot"></span>
+        <div><h2 class="modal-title" id="mTitle"></h2><div id="mSub"></div></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="stage"><div class="stage-card" id="mStage"></div></div>
+        <div class="actions" id="mActions"></div>
+        <div class="notes" id="mNotes"></div>
+      </div>
+      <div class="modal-footer"><button type="button" id="mPrev"><i class="bi bi-arrow-left"></i> <span></span></button><button type="button" id="mNext"><span></span> <i class="bi bi-arrow-right"></i></button></div>
+    </div></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="data/coast.js"></script>
+  <script src="data/site.js"></script>
+  <!-- Trips: add a file in data/trips/ and one line here -->
+  <script src="data/trips/andaman.js"></script>
+  <script src="data/trips/goa.js"></script>
+  <script src="data/trips/kerala.js"></script>
+  <script src="data/trips/vizag.js"></script>
+  <script src="data/trips/jaipur.js"></script>
+  <script src="data/trips/hampi.js"></script>
+  <script src="data/trips/varanasi.js"></script>
+  <script src="data/trips/ladakh.js"></script>
+  <script src="assets/js/scenes.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
