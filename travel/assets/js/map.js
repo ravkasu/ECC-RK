@@ -4,6 +4,8 @@ window.TripMap = (() => {
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   const dayColors = ['#ea4335', '#0f9d58', '#0284c7', '#c26401', '#7c3aed', '#c2185b', '#00796b'];
   const dayColor = d => dayColors[(d - 1) % dayColors.length];
+  // Route colours for satellite view, bright enough to show on dark sea and forest.
+  const satColors = { '#1a73e8': '#ffe14d', '#0f9d58': '#4df3ff', '#6b21a8': '#ff9df2' };
   let tilesBlocked = false; // remembered between pages once known
 
   // A gentle arc between two points, for flights and trains.
@@ -51,7 +53,7 @@ window.TripMap = (() => {
     if (tilesBlocked) setTimeout(() => onTilesBlocked?.()); else street.addTo(map);
 
     const routes = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
-    let movers = [], raf = 0, dead = false;
+    let lines = [], sat = false, movers = [], raf = 0, dead = false;
 
     function tick(now) {
       if (dead) return;
@@ -71,13 +73,20 @@ window.TripMap = (() => {
       if (!raf) raf = requestAnimationFrame(tick);
     }
     function line(path, color, { weight = 5, dash, halo = true } = {}) {
-      if (halo) L.polyline(path, { color: '#fff', weight: weight + 4, opacity: .9, interactive: false }).addTo(routes);
-      return L.polyline(path, { color, weight, dashArray: dash, interactive: false }).addTo(routes);
+      const under = halo && L.polyline(path, { weight: weight + 4, interactive: false }).addTo(routes);
+      const top = L.polyline(path, { weight, dashArray: dash, interactive: false }).addTo(routes);
+      const paint = () => {
+        const swap = sat && dash; // only dashed routes change colour
+        top.setStyle({ color: swap ? satColors[color] || '#ffe14d' : color });
+        if (under) under.setStyle({ color: swap ? '#0b1526' : '#fff', opacity: swap ? .6 : .9 });
+      };
+      paint(); lines.push(paint);
+      return top;
     }
 
     const api = {
       map, routes, pins, line, vehicle, icon,
-      clear() { movers = []; routes.clearLayers(); pins.clearLayers(); },
+      clear() { movers = []; lines = []; routes.clearLayers(); pins.clearLayers(); },
       destroy() { dead = true; cancelAnimationFrame(raf); map.stop(); canvas._redraw = () => {}; map.remove(); },
       go(target, zoom) { lastFit = null; calm ? map.setView(target, zoom) : map.flyTo(target, zoom, { duration: 1.1 }); },
       fit(points, pad = {}, animate = true) {
@@ -88,7 +97,8 @@ window.TripMap = (() => {
       toggleSatellite() {
         const on = map.hasLayer(satellite);
         map.removeLayer(on ? satellite : street); (on ? street : satellite).addTo(map);
-        return !on;
+        sat = !on; lines.forEach(p => p());
+        return sat;
       },
       // Draws everything for one trip from its data and returns the pins by stop id.
       trip(t, esc, onPin) {

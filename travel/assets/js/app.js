@@ -131,7 +131,7 @@
     live = TripMap.create(el, { onTilesBlocked: () => {
       const b = $('#layer'), n = $('.mapnote'); if (b) b.hidden = true; if (n) n.hidden = false;
     } });
-    $('#layer')?.addEventListener('click', e => { const sat = live.toggleSatellite(); e.currentTarget.querySelector('span').textContent = sat ? 'Street map' : 'Satellite'; });
+    $('#layer')?.addEventListener('click', e => { const sat = live.toggleSatellite(); e.currentTarget.closest('.hero').classList.toggle('sat', sat); e.currentTarget.querySelector('span').textContent = sat ? 'Street map' : 'Satellite'; });
     return live;
   }
   const layerBtn = `<button class="tool" id="layer" type="button" aria-label="Switch map style"><i class="bi bi-layers-fill"></i><span>Satellite</span></button><p class="mapnote" hidden>Outline map. Street and satellite views need the full site with internet.</p>`;
