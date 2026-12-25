@@ -57,6 +57,7 @@ function createFixture() {
 
 let passed = 0;
 let failed = 0;
+let skipped = 0;
 
 function test(name, fn) {
   try {
@@ -159,8 +160,14 @@ test('CLI rejects unknown options instead of silently disabling release validati
 });
 
 // release.sh is a POSIX entrypoint; the validator and updater tests above run on all platforms.
-if (process.platform !== 'win32') {
-  for (const scenario of ['valid', 'contaminated', 'signing-failure', 'unsigned-success', 'untrusted-signature']) {
+// The release scenarios sign with a throwaway SSH key, so they need ssh-keygen on PATH.
+const releaseScenarios = ['valid', 'contaminated', 'signing-failure', 'unsigned-success', 'untrusted-signature'];
+const hasSshKeygen = !spawnSync('ssh-keygen', ['-?'], { stdio: 'ignore' }).error;
+if (process.platform !== 'win32' && !hasSshKeygen) {
+  console.log(`  - ${releaseScenarios.length} release scenarios skipped: ssh-keygen is not installed`);
+  skipped += releaseScenarios.length;
+} else if (process.platform !== 'win32') {
+  for (const scenario of releaseScenarios) {
     const name = scenario === 'valid' ? 'release signs and verifies the annotated pin-only tag'
       : scenario === 'contaminated' ? 'release blocks tagging when a commit hook changes source'
         : scenario === 'unsigned-success' ? 'release removes an unsigned tag even when signing reports success'
@@ -246,5 +253,5 @@ git() {
   }
 }
 
-console.log(`\nResults: Passed: ${passed}, Failed: ${failed}`);
+console.log(`\nResults: Passed: ${passed}, Failed: ${failed}${skipped ? `, Skipped: ${skipped}` : ''}`);
 if (failed > 0) process.exitCode = 1;

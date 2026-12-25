@@ -3890,7 +3890,12 @@ async function runTests() {
           {
             HOME: homeDir,
             USERPROFILE: homeDir,
-            CLAUDE_PROJECT_DIR: projectDir
+            CLAUDE_PROJECT_DIR: projectDir,
+            // Pin the gates observe.sh checks first, so a host session (e.g. a non-cli
+            // CLAUDE_CODE_ENTRYPOINT) cannot make it exit before recording anything.
+            CLAUDE_CODE_ENTRYPOINT: 'cli',
+            ECC_HOOK_PROFILE: 'standard',
+            ECC_SKIP_OBSERVE: '0'
           },
           projectDir
         );

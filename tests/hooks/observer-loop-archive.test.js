@@ -14,6 +14,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { spawnSync } = require('child_process');
+const { isProcessRunning } = require('../lib/helpers/process-liveness');
 
 let passed = 0;
 let failed = 0;
@@ -55,14 +56,9 @@ function cleanupDir(dir) {
   }
 }
 
+// A stopped descendant can linger as an unreaped zombie under a container's PID 1; that is gone.
 function processExists(pid) {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch {
-    return false;
-  }
+  return isProcessRunning(pid);
 }
 
 const repoRoot = path.resolve(__dirname, '..', '..');
