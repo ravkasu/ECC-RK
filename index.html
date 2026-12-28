@@ -29,7 +29,7 @@
   .when { font-size:.75rem; color:var(--muted); margin-top:4px; }
   .nums { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .num { font-size:.75rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#f4f4f5; color:#52525b; }
-  .num.w { background:var(--amber-soft); color:#92400e; } .num.a { background:var(--green-soft); color:#166534; } .num.u { background:var(--blue-soft); color:#1d4ed8; }
+  .num.w { background:var(--amber-soft); color:#92400e; } .num.a { background:var(--green-soft); color:#166534; } .num.p { background:#fee2e2; color:#991b1b; }
   .btns { display:flex; flex-direction:column; gap:8px; align-items:stretch; min-width:190px; }
   .btn { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:.85rem; border-radius:999px; padding:9px 16px; border:1.5px solid var(--line); color:var(--ink); background:#fff; transition:transform .15s, border-color .15s; }
   .btn:hover { transform:translateY(-1px); border-color:var(--blue); }
@@ -62,7 +62,7 @@
 </main>
 
 <script>
-// The 3 channels. Each review page can publish a small status.json beside it; this page reads it on every visit.
+// The 3 channels. Each review site publishes review/status.json; this page reads it on every visit.
 const CHANNELS = [
   { name: 'Itscrazyworldtour', kind: 'Travel shorts and videos', review: 'https://ravkasu.github.io/itscrazyworldtour/',
     youtube: 'https://www.youtube.com/@ItsCrazyWorldTour' },
@@ -70,7 +70,7 @@ const CHANNELS = [
     youtube: 'https://www.youtube.com/@Kathaversetvstudio' },
   { name: 'Vistro', kind: 'Bhakti: gods and devotional videos', review: 'https://ravkasu.github.io/AIGodsStudio-YT/', youtube: '' },
 ];
-const DATA_FILES = ['status.json'];   // looked for beside each review page
+const DATA_FILES = ['review/status.json'];   // published by each review site
 
 // Other projects: hand-written notes, each with the time it was written.
 const OTHERS = [
@@ -115,19 +115,23 @@ function channelCard(ch, data, i) {
   const left = el('div');
   const name = el('div', 'name'); name.append(el('span', 'dot'), el('span', null, ch.name));
   left.append(name, el('div', 'kind', ch.kind));
+  let review = ch.review;
   if (data && typeof data === 'object') {
-    const waiting = num(data.waiting ?? data.pending ?? data.in_review);
-    const approved = num(data.approved);
-    const uploaded = num(data.uploaded ?? data.live);
-    const updated = data.updated ?? data.updated_at ?? data.generated ?? data.generated_at;
-    let say = typeof data.status === 'string' ? data.status : typeof data.line === 'string' ? data.line : '';
-    if (!say && waiting !== null) say = waiting ? waiting + (waiting === 1 ? ' video waits' : ' videos wait') + ' for your review' : 'Nothing waiting for review';
-    c.classList.add(waiting ? 'turn' : 'ok');
-    left.append(el('div', 'status', say.slice(0, 140)));
+    const cn = data.counts || {};
+    const waiting = num(cn.waiting_review ?? data.waiting);
+    const approved = num(cn.approved ?? data.approved);
+    const problem = num(cn.problem);
+    const updated = data.updated_at ?? data.updated;
+    if (https(data.review_url) && data.review_url.startsWith('https://ravkasu.github.io/')) review = data.review_url;
+    let say = waiting === null ? '' : waiting ? waiting + (waiting === 1 ? ' video waits' : ' videos wait') + ' for your review' : 'Nothing waiting for review';
+    if (problem) say += (say ? ' · ' : '') + problem + (problem === 1 ? ' video has a problem' : ' videos have a problem');
+    c.classList.add(waiting || problem ? 'turn' : 'ok');
+    left.append(el('div', 'status', say || 'Open the review page to see the videos'));
+    if (typeof data.note === 'string' && data.note) left.append(el('div', 'when', data.note.slice(0, 160)));
     const nums = el('div', 'nums');
     if (waiting !== null) nums.append(el('span', 'num w', waiting + ' to review'));
     if (approved !== null) nums.append(el('span', 'num a', approved + ' approved'));
-    if (uploaded !== null) nums.append(el('span', 'num u', uploaded + ' uploaded'));
+    if (problem) nums.append(el('span', 'num p', problem + ' problem' + (problem === 1 ? '' : 's')));
     if (nums.children.length) left.append(nums);
     left.append(el('div', 'when', updated && fmt(updated) ? 'Updated ' + fmt(updated) + ' (' + ago(updated) + ')' : 'Update time not given'));
   } else {
@@ -135,7 +139,7 @@ function channelCard(ch, data, i) {
     left.append(el('div', 'when', 'They will show here as soon as the review page shares them.'));
   }
   const btns = el('div', 'btns');
-  btns.append(link('btn main', 'Open review page', ch.review));
+  btns.append(link('btn main', 'Open review page', review));
   if (https(ch.youtube)) btns.append(link('btn', 'YouTube channel', ch.youtube));
   c.append(left, btns);
   return c;
@@ -144,7 +148,7 @@ function channelCard(ch, data, i) {
 async function render() {
   const datas = await Promise.all(CHANNELS.map(readStatus));
   document.getElementById('channels').replaceChildren(...CHANNELS.map((ch, i) => channelCard(ch, datas[i], i)));
-  const turn = datas.filter(d => d && num(d.waiting ?? d.pending ?? d.in_review)).length;
+  const turn = datas.filter(d => d && num((d.counts || {}).waiting_review)).length;
   document.getElementById('sub').textContent = 'Status and review links, all in one place. Checked ' + fmt(new Date()) +
     (turn ? ' · ' + turn + (turn === 1 ? ' channel has' : ' channels have') + ' videos for you to review' : '');
 }
