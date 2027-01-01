@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-01T19:52:20Z",
+ "updated_at": "2027-01-01T22:34:31Z",
  "counts": {
   "waiting_review": 6,
   "approved": 0,
   "problem": 0
  },
- "note": "Changing to the realistic look. Nothing is uploaded yet.",
+ "note": "First set in the realistic look. Nothing is uploaded yet.",
  "videos": [
   {
    "n": 1,
@@ -17,7 +17,7 @@
    "type": "long",
    "duration": 197,
    "status": "waiting",
-   "note": "OLD look, the new one is being made. First long video. The Shorts come from it. Plan: day 6, 12 noon New York time."
+   "note": "NEW realistic look. OLD look, the new one is being made. First long video. The Shorts come from it. Plan: day 6, 12 noon New York time."
   },
   {
    "n": 2,
