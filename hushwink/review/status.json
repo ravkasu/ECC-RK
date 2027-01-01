@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-01T09:21:01Z",
+ "updated_at": "2027-01-01T17:53:54Z",
  "counts": {
   "waiting_review": 6,
   "approved": 0,
   "problem": 0
  },
- "note": "First set for the new channel. One long video, and Shorts from the same stories. Nothing is uploaded yet.",
+ "note": "Changing to the realistic look. Nothing is uploaded yet.",
  "videos": [
   {
    "n": 1,
@@ -17,7 +17,7 @@
    "type": "long",
    "duration": 197,
    "status": "waiting",
-   "note": "First long video. The Shorts come from it. Plan: day 6, 12 noon New York time."
+   "note": "OLD look, the new one is being made. First long video. The Shorts come from it. Plan: day 6, 12 noon New York time."
   },
   {
    "n": 2,
@@ -35,7 +35,7 @@
    "type": "short",
    "duration": 30,
    "status": "waiting",
-   "note": "The Short you liked. Plan: day 2, 6 PM New York time."
+   "note": "OLD look, the new one is being made. The Short you liked. Plan: day 2, 6 PM New York time."
   },
   {
    "n": 4,
@@ -44,7 +44,7 @@
    "type": "short",
    "duration": 35,
    "status": "waiting",
-   "note": "Plan: day 3, 6 PM New York time."
+   "note": "NEW realistic look. Plan: day 3, 6 PM New York time."
   },
   {
    "n": 5,
@@ -53,7 +53,7 @@
    "type": "short",
    "duration": 23,
    "status": "waiting",
-   "note": "Plan: day 4, 6 PM New York time."
+   "note": "OLD look, the new one is being made. Plan: day 4, 6 PM New York time."
   },
   {
    "n": 6,
@@ -62,7 +62,7 @@
    "type": "short",
    "duration": 31,
    "status": "waiting",
-   "note": "Plan: day 5, 6 PM New York time."
+   "note": "OLD look, the new one is being made. Plan: day 5, 6 PM New York time."
   }
  ]
 }
