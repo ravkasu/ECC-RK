@@ -1,0 +1,32 @@
+{
+ "channel": "Hushwink",
+ "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
+ "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
+ "updated_at": "2027-01-01T06:17:50Z",
+ "counts": {
+  "waiting_review": 2,
+  "approved": 0,
+  "problem": 0
+ },
+ "note": "First video and one sample Short. Nothing is uploaded yet.",
+ "videos": [
+  {
+   "n": 1,
+   "id": "hushwink-coming-soon",
+   "title": "Shh... something is coming",
+   "type": "short",
+   "duration": 10,
+   "status": "waiting",
+   "note": "Your 10 second video. First video of the channel."
+  },
+  {
+   "n": 2,
+   "id": "hushwink-bulb-1901",
+   "title": "This light has been on since 1901",
+   "type": "short",
+   "duration": 30,
+   "status": "waiting",
+   "note": "Sample Short, to check the style."
+  }
+ ]
+}
