@@ -154,7 +154,7 @@ $('lock').addEventListener('submit', async (e) => {
   const due = items.filter((v) => v.status !== 'approved').length;
   $('head').textContent = due ? due + ' video' + (due === 1 ? '' : 's') + ' to review' : 'Nothing to review right now';
   const b1 = document.createElement('b'), b2 = document.createElement('b');
-  b1.textContent = SAY + ' - approved'; b2.textContent = SAY + ' - no, number 2 has a problem';
+  b1.textContent = SAY + ' - approved'; b2.textContent = SAY + ' - no, number 3 has a problem';
   if (!due) $('lead').textContent = (s.note ? s.note + ' ' : '') + 'You can still play the videos below. Updated ' + when + '.';
   else $('lead').append('Tap a video to watch it. Then tell Claude in the chat: ', b1, ' or ', b2, '. Nothing uploads before that. Updated ' + when + '.');
   draw();
