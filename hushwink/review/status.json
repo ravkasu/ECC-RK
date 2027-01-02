@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-02T03:57:38Z",
+ "updated_at": "2027-01-02T06:30:07Z",
  "counts": {
-  "waiting_review": 3,
+  "waiting_review": 4,
   "approved": 6,
   "problem": 0
  },
- "note": "Choose a look for the new stories: 7, 8 or 9 (8 seconds each, samples only). The first 6 are approved and scheduled on YouTube, and they stay as they are.",
+ "note": "Numbers 7 to 10 are new and need your yes. The first 6 are on YouTube and stay as they are. The new long video is still being made.",
  "videos": [
   {
    "n": 1,
@@ -72,30 +72,39 @@
   },
   {
    "n": 7,
-   "id": "look-std",
-   "title": "Look 1: 3D cartoon",
+   "id": "hushwink-beaver",
+   "title": "Why Idaho threw beavers out of planes",
    "type": "short",
-   "duration": 8,
+   "duration": 37,
    "status": "waiting",
-   "note": "Sample only, not for upload. Closest to your list: light beams, reflections, soft shadows, particles."
+   "note": "NEW, 3D cartoon look. Plan: goes live 8 January, 4:30 AM India time."
   },
   {
    "n": 8,
-   "id": "look-stc",
-   "title": "Look 2: comic",
+   "id": "hushwink-fire",
+   "title": "This town has been on fire since 1962",
    "type": "short",
-   "duration": 8,
+   "duration": 40,
    "status": "waiting",
-   "note": "Sample only, not for upload. Like your own profile picture."
+   "note": "NEW, 3D cartoon look. Plan: goes live 9 January, 4:30 AM India time."
   },
   {
    "n": 9,
-   "id": "look-sta",
-   "title": "Look 3: anime",
+   "id": "hushwink-lake",
+   "title": "This lake vanished in one day",
    "type": "short",
-   "duration": 8,
+   "duration": 40,
    "status": "waiting",
-   "note": "Sample only, not for upload. Like the Hushwink picture."
+   "note": "NEW, 3D cartoon look. Plan: goes live 10 January, 4:30 AM India time."
+  },
+  {
+   "n": 10,
+   "id": "hushwink-syrup",
+   "title": "The day a wave of syrup hit Boston",
+   "type": "short",
+   "duration": 38,
+   "status": "waiting",
+   "note": "NEW, 3D cartoon look. Plan: goes live 11 January, 4:30 AM India time."
   }
  ]
 }
