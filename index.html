@@ -35,6 +35,12 @@
   .btn:hover { transform:translateY(-1px); border-color:var(--blue); }
   .btn.main { background:var(--amber); border-color:var(--amber); color:#fff; }
   .btn.main:hover { background:#d18f00; }
+  .lock { background:var(--card); border:1.5px solid var(--amber-line); border-radius:16px; padding:16px 20px; margin-bottom:14px; }
+  .lock[hidden] { display:none; }
+  .lock label { display:block; font-weight:700; margin-bottom:8px; } .lock div { display:flex; gap:10px; max-width:420px; }
+  .lock input { flex:1; min-width:0; font:inherit; padding:9px 14px; border:1.5px solid var(--line); border-radius:999px; }
+  .lock button { font:inherit; font-weight:700; border:0; border-radius:999px; padding:9px 20px; background:var(--amber); color:#fff; cursor:pointer; }
+  .lock p { margin:8px 0 0; font-size:.8rem; color:var(--muted); }
   .row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .row .t { font-weight:600; } .row .d { font-size:.82rem; color:var(--muted); }
   .row a { color:var(--blue); font-weight:600; font-size:.85rem; text-decoration:none; white-space:nowrap; }
@@ -53,6 +59,11 @@
   <div class="sub" id="sub">Status and review links, all in one place.</div>
 
   <h2>YouTube channels</h2>
+  <form class="lock" id="lock" hidden>
+    <label for="pass">Passcode</label>
+    <div><input id="pass" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button>Open</button></div>
+    <p id="lockmsg">Video numbers and notes are private. Use the same passcode as the review pages, once on each phone or computer.</p>
+  </form>
   <section id="channels"></section>
 
   <h2>Other projects</h2>
@@ -62,7 +73,8 @@
 </main>
 
 <script>
-// The channels. Each review site publishes review/status.json; this page reads it on every visit.
+// The channels. Each review site publishes review/status.json (update time only) and review/details.bin (numbers
+// and notes, locked with the passcode); this page reads both on every visit.
 const CHANNELS = [
   { name: 'Itscrazyworldtour', kind: 'Travel shorts and videos', review: 'https://ravkasu.github.io/itscrazyworldtour/',
     youtube: 'https://www.youtube.com/@ItsCrazyWorldTour' },
@@ -102,11 +114,37 @@ function ago(ts) {
 function num(v) { const n = Number(v); return v != null && Number.isFinite(n) && n >= 0 ? Math.round(n) : null; }
 function link(cls, text, href) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
+// Same passcode, key and storage name as the review pages (same address), so opening one opens all.
+const STORE = 'review-key-v1';
+let key = null;
+const importKey = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+const unseal = (b, k) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
+async function derive(pass) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass.trim().toLowerCase()), 'PBKDF2', false, ['deriveBits']);
+  return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('ravkasu-review-v1'), iterations: 600000 }, base, 256);
+}
+async function useKey(raw) {   // throws OperationError when the passcode is wrong
+  const k = await importKey(raw), r = await fetch(new URL('review/details.bin', CHANNELS[0].review).href, { cache: 'no-store' });
+  await unseal(new Uint8Array(await r.arrayBuffer()), k);
+  key = k; localStorage.setItem(STORE, btoa(String.fromCharCode(...new Uint8Array(raw))));
+}
+document.getElementById('lock').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('lockmsg'); msg.textContent = 'Opening…';
+  try { await useKey(await derive(document.getElementById('pass').value)); document.getElementById('lock').hidden = true; render(); }
+  catch (err) { msg.textContent = err.name === 'OperationError' ? 'That passcode is not right. Try again.' : 'The page did not load fully. Check your internet and try again.'; }
+});
+
 async function readStatus(ch) {
   for (const f of DATA_FILES) {
     try {
       const r = await fetch(new URL(f, ch.review).href + '?t=' + Date.now(), { cache: 'no-store' });
-      if (r.ok) return await r.json();
+      if (!r.ok) continue;
+      const s = await r.json();
+      if (!s.locked || !key) return s;
+      const d = await fetch(new URL('review/details.bin', ch.review).href + '?' + encodeURIComponent(s.updated_at));
+      return { ...s, ...JSON.parse(new TextDecoder().decode(await unseal(new Uint8Array(await d.arrayBuffer()), key))), locked: false };
     } catch (e) {}
   }
   return null;
@@ -126,6 +164,8 @@ function channelCard(ch, data, i) {
     const problem = num(cn.problem);
     const updated = data.updated_at ?? data.updated;
     if (https(data.review_url) && data.review_url.startsWith('https://ravkasu.github.io/')) review = data.review_url;
+    if (data.locked) { left.append(el('div', 'status', 'Locked. Enter the passcode to see the numbers.')); }
+    else {
     let say = waiting === null ? '' : waiting ? waiting + (waiting === 1 ? ' video waits' : ' videos wait') + ' for your review' : 'Nothing waiting for review';
     if (problem) say += (say ? ' · ' : '') + problem + (problem === 1 ? ' video has a problem' : ' videos have a problem');
     c.classList.add(waiting || problem ? 'turn' : 'ok');
@@ -136,6 +176,7 @@ function channelCard(ch, data, i) {
     if (approved !== null) nums.append(el('span', 'num a', approved + ' approved'));
     if (problem) nums.append(el('span', 'num p', problem + ' problem' + (problem === 1 ? '' : 's')));
     if (nums.children.length) left.append(nums);
+    }
     left.append(el('div', 'when', updated && fmt(updated) ? 'Updated ' + fmt(updated) + ' (' + ago(updated) + ')' : 'Update time not given'));
   } else {
     left.append(el('div', 'status', 'Review numbers coming soon'));
@@ -164,7 +205,12 @@ for (const o of OTHERS) {
   if (https(o.link)) r.append(link(null, o.linkText || 'Open →', o.link));
   others.append(r);
 }
-render();
+(async () => {
+  const saved = localStorage.getItem(STORE);
+  if (saved) try { await useKey(Uint8Array.from(atob(saved), c => c.charCodeAt(0))); } catch (e) {}
+  document.getElementById('lock').hidden = !!key;
+  render();
+})();
 setInterval(render, 5 * 60 * 1000);
 </script>
 </body>

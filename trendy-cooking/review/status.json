@@ -2,40 +2,6 @@
  "channel": "Its Trendy Cooking",
  "site_url": "https://ravkasu.github.io/ECC-RK/trendy-cooking/",
  "review_url": "https://ravkasu.github.io/ECC-RK/trendy-cooking/review/",
- "updated_at": "2027-01-02T04:26:09Z",
- "counts": {
-  "waiting_review": 0,
-  "approved": 3,
-  "problem": 0
- },
- "note": "First 3 new Shorts approved and scheduled on YouTube. Nothing is waiting for review.",
- "videos": [
-  {
-   "n": 1,
-   "id": "cooking-dibba-rotti",
-   "title": "Crispy Outside, Soft Inside! Andhra Dibba Rotti 😍 | Village-Style Breakfast",
-   "type": "short",
-   "duration": 12,
-   "status": "approved",
-   "note": "Scheduled on YouTube for 2 Jan, 11:00 AM India time."
-  },
-  {
-   "n": 2,
-   "id": "cooking-rava-dosa",
-   "title": "Super Crispy Rava Dosa 😍 | Andhra Village-Style Breakfast",
-   "type": "short",
-   "duration": 12,
-   "status": "approved",
-   "note": "Scheduled on YouTube for 3 Jan, 11:00 AM India time."
-  },
-  {
-   "n": 3,
-   "id": "cooking-sarva-pindi",
-   "title": "Crunchy Sarva Pindi 😋 | Telangana Village-Style Rice Flour Pancake",
-   "type": "short",
-   "duration": 12,
-   "status": "approved",
-   "note": "Scheduled on YouTube for 4 Jan, 11:00 AM India time."
-  }
- ]
+ "updated_at": "2027-01-02T17:02:57Z",
+ "locked": true
 }
