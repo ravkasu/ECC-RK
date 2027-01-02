@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-02T08:02:47Z",
+ "updated_at": "2027-01-02T16:51:25Z",
  "counts": {
-  "waiting_review": 5,
-  "approved": 6,
+  "waiting_review": 0,
+  "approved": 11,
   "problem": 0
  },
- "note": "Number 2 and numbers 8 to 11 are new and need your yes. The other 6 are on YouTube and stay as they are.",
+ "note": "All approved. The first 6 are on YouTube. The 5 new ones will be uploaded next, for 8 to 12 January.",
  "videos": [
   {
    "n": 1,
@@ -26,8 +26,9 @@
    "title": "4 True American Stories That Sound Fake",
    "type": "long",
    "duration": 222,
-   "status": "waiting",
-   "note": "NEW long video, 3D cartoon look. Plan: goes live 12 January, 10:30 PM India time."
+   "status": "approved",
+   "note": "Approved 2 January. Plan: goes live 12 January, 10:30 PM India time.",
+   "play": true
   },
   {
    "n": 3,
@@ -85,8 +86,9 @@
    "title": "Why Idaho threw beavers out of planes",
    "type": "short",
    "duration": 37,
-   "status": "waiting",
-   "note": "NEW, 3D cartoon look. Plan: goes live 8 January, 4:30 AM India time."
+   "status": "approved",
+   "note": "Approved 2 January. Plan: goes live 8 January, 4:30 AM India time.",
+   "play": true
   },
   {
    "n": 9,
@@ -94,8 +96,9 @@
    "title": "This town has been on fire since 1962",
    "type": "short",
    "duration": 40,
-   "status": "waiting",
-   "note": "NEW, 3D cartoon look. Plan: goes live 9 January, 4:30 AM India time."
+   "status": "approved",
+   "note": "Approved 2 January. Plan: goes live 9 January, 4:30 AM India time.",
+   "play": true
   },
   {
    "n": 10,
@@ -103,8 +106,9 @@
    "title": "This lake vanished in one day",
    "type": "short",
    "duration": 40,
-   "status": "waiting",
-   "note": "NEW, 3D cartoon look. Plan: goes live 10 January, 4:30 AM India time."
+   "status": "approved",
+   "note": "Approved 2 January. Plan: goes live 10 January, 4:30 AM India time.",
+   "play": true
   },
   {
    "n": 11,
@@ -112,8 +116,9 @@
    "title": "The day a wave of syrup hit Boston",
    "type": "short",
    "duration": 38,
-   "status": "waiting",
-   "note": "NEW, 3D cartoon look. Plan: goes live 11 January, 4:30 AM India time."
+   "status": "approved",
+   "note": "Approved 2 January. Plan: goes live 11 January, 4:30 AM India time.",
+   "play": true
   }
  ]
 }
