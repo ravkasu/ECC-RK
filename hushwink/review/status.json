@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-01T22:35:51Z",
+ "updated_at": "2027-01-02T01:48:07Z",
  "counts": {
-  "waiting_review": 6,
-  "approved": 0,
+  "waiting_review": 0,
+  "approved": 6,
   "problem": 0
  },
- "note": "First set in the realistic look. Nothing is uploaded yet.",
+ "note": "All 6 approved on 2 January. They will be uploaded when the channel is ready. New stories are being made.",
  "videos": [
   {
    "n": 1,
@@ -16,8 +16,9 @@
    "title": "4 Ordinary Things With a Secret Past",
    "type": "long",
    "duration": 197,
-   "status": "waiting",
-   "note": "NEW realistic look. First long video. The Shorts come from it. Plan: day 6, 12 noon New York time."
+   "status": "approved",
+   "note": "First long video. The Shorts come from it. Plan: day 6, 12 noon New York time.",
+   "play": true
   },
   {
    "n": 2,
@@ -25,8 +26,9 @@
    "title": "Shh... something is coming",
    "type": "short",
    "duration": 10,
-   "status": "waiting",
-   "note": "Your 10 second video. Plan: day 1, 6 PM New York time."
+   "status": "approved",
+   "note": "Your 10 second video. Plan: day 1, 6 PM New York time.",
+   "play": true
   },
   {
    "n": 3,
@@ -34,8 +36,9 @@
    "title": "This light has been on since 1901",
    "type": "short",
    "duration": 30,
-   "status": "waiting",
-   "note": "NEW realistic look. Plan: day 2, 6 PM New York time."
+   "status": "approved",
+   "note": "Plan: day 2, 6 PM New York time.",
+   "play": true
   },
   {
    "n": 4,
@@ -43,8 +46,9 @@
    "title": "These shoppers were paid to fake it",
    "type": "short",
    "duration": 35,
-   "status": "waiting",
-   "note": "NEW realistic look. Plan: day 3, 6 PM New York time."
+   "status": "approved",
+   "note": "Plan: day 3, 6 PM New York time.",
+   "play": true
   },
   {
    "n": 5,
@@ -52,8 +56,9 @@
    "title": "Tomatoes were once sold as medicine",
    "type": "short",
    "duration": 23,
-   "status": "waiting",
-   "note": "NEW realistic look. Plan: day 4, 6 PM New York time."
+   "status": "approved",
+   "note": "Plan: day 4, 6 PM New York time.",
+   "play": true
   },
   {
    "n": 6,
@@ -61,8 +66,9 @@
    "title": "Why school buses are this color",
    "type": "short",
    "duration": 31,
-   "status": "waiting",
-   "note": "NEW realistic look. Plan: day 5, 6 PM New York time."
+   "status": "approved",
+   "note": "Plan: day 5, 6 PM New York time.",
+   "play": true
   }
  ]
 }
