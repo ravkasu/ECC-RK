@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-02T06:30:07Z",
+ "updated_at": "2027-01-02T08:02:47Z",
  "counts": {
-  "waiting_review": 4,
+  "waiting_review": 5,
   "approved": 6,
   "problem": 0
  },
- "note": "Numbers 7 to 10 are new and need your yes. The first 6 are on YouTube and stay as they are. The new long video is still being made.",
+ "note": "Number 2 and numbers 8 to 11 are new and need your yes. The other 6 are on YouTube and stay as they are.",
  "videos": [
   {
    "n": 1,
@@ -22,6 +22,15 @@
   },
   {
    "n": 2,
+   "id": "hushwink-long2",
+   "title": "4 True American Stories That Sound Fake",
+   "type": "long",
+   "duration": 222,
+   "status": "waiting",
+   "note": "NEW long video, 3D cartoon look. Plan: goes live 12 January, 10:30 PM India time."
+  },
+  {
+   "n": 3,
    "id": "hushwink-coming-soon",
    "title": "Shh... something is coming",
    "type": "short",
@@ -31,7 +40,7 @@
    "play": true
   },
   {
-   "n": 3,
+   "n": 4,
    "id": "hushwink-bulb-1901",
    "title": "This light has been on since 1901",
    "type": "short",
@@ -41,7 +50,7 @@
    "play": true
   },
   {
-   "n": 4,
+   "n": 5,
    "id": "hushwink-cart",
    "title": "These shoppers were paid to fake it",
    "type": "short",
@@ -51,7 +60,7 @@
    "play": true
   },
   {
-   "n": 5,
+   "n": 6,
    "id": "hushwink-tomato",
    "title": "Tomatoes were once sold as medicine",
    "type": "short",
@@ -61,7 +70,7 @@
    "play": true
   },
   {
-   "n": 6,
+   "n": 7,
    "id": "hushwink-bus",
    "title": "Why school buses are this color",
    "type": "short",
@@ -71,7 +80,7 @@
    "play": true
   },
   {
-   "n": 7,
+   "n": 8,
    "id": "hushwink-beaver",
    "title": "Why Idaho threw beavers out of planes",
    "type": "short",
@@ -80,7 +89,7 @@
    "note": "NEW, 3D cartoon look. Plan: goes live 8 January, 4:30 AM India time."
   },
   {
-   "n": 8,
+   "n": 9,
    "id": "hushwink-fire",
    "title": "This town has been on fire since 1962",
    "type": "short",
@@ -89,7 +98,7 @@
    "note": "NEW, 3D cartoon look. Plan: goes live 9 January, 4:30 AM India time."
   },
   {
-   "n": 9,
+   "n": 10,
    "id": "hushwink-lake",
    "title": "This lake vanished in one day",
    "type": "short",
@@ -98,7 +107,7 @@
    "note": "NEW, 3D cartoon look. Plan: goes live 10 January, 4:30 AM India time."
   },
   {
-   "n": 10,
+   "n": 11,
    "id": "hushwink-syrup",
    "title": "The day a wave of syrup hit Boston",
    "type": "short",
