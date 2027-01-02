@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-02T03:19:05Z",
+ "updated_at": "2027-01-02T03:57:38Z",
  "counts": {
-  "waiting_review": 0,
+  "waiting_review": 3,
   "approved": 6,
   "problem": 0
  },
- "note": "All 6 are approved, uploaded and scheduled on YouTube, 3 to 7 January. New stories are being made.",
+ "note": "Choose a look for the new stories: 7, 8 or 9 (8 seconds each, samples only). The first 6 are approved and scheduled on YouTube, and they stay as they are.",
  "videos": [
   {
    "n": 1,
@@ -69,6 +69,33 @@
    "status": "approved",
    "note": "On YouTube. Goes live 7 January, 4:30 AM India time.",
    "play": true
+  },
+  {
+   "n": 7,
+   "id": "look-std",
+   "title": "Look 1: 3D cartoon",
+   "type": "short",
+   "duration": 8,
+   "status": "waiting",
+   "note": "Sample only, not for upload. Closest to your list: light beams, reflections, soft shadows, particles."
+  },
+  {
+   "n": 8,
+   "id": "look-stc",
+   "title": "Look 2: comic",
+   "type": "short",
+   "duration": 8,
+   "status": "waiting",
+   "note": "Sample only, not for upload. Like your own profile picture."
+  },
+  {
+   "n": 9,
+   "id": "look-sta",
+   "title": "Look 3: anime",
+   "type": "short",
+   "duration": 8,
+   "status": "waiting",
+   "note": "Sample only, not for upload. Like the Hushwink picture."
   }
  ]
 }
