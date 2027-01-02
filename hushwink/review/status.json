@@ -2,13 +2,13 @@
  "channel": "Hushwink",
  "site_url": "https://ravkasu.github.io/ECC-RK/hushwink/",
  "review_url": "https://ravkasu.github.io/ECC-RK/hushwink/review/",
- "updated_at": "2027-01-02T01:48:07Z",
+ "updated_at": "2027-01-02T03:19:05Z",
  "counts": {
   "waiting_review": 0,
   "approved": 6,
   "problem": 0
  },
- "note": "All 6 approved on 2 January. They will be uploaded when the channel is ready. New stories are being made.",
+ "note": "All 6 are approved, uploaded and scheduled on YouTube, 3 to 7 January. New stories are being made.",
  "videos": [
   {
    "n": 1,
@@ -17,7 +17,7 @@
    "type": "long",
    "duration": 197,
    "status": "approved",
-   "note": "First long video. The Shorts come from it. Plan: day 6, 12 noon New York time.",
+   "note": "On YouTube. Goes live 7 January, 10:30 PM India time.",
    "play": true
   },
   {
@@ -27,7 +27,7 @@
    "type": "short",
    "duration": 10,
    "status": "approved",
-   "note": "Your 10 second video. Plan: day 1, 6 PM New York time.",
+   "note": "On YouTube. Goes live 3 January, 4:30 AM India time.",
    "play": true
   },
   {
@@ -37,7 +37,7 @@
    "type": "short",
    "duration": 30,
    "status": "approved",
-   "note": "Plan: day 2, 6 PM New York time.",
+   "note": "On YouTube. Goes live 4 January, 4:30 AM India time.",
    "play": true
   },
   {
@@ -47,7 +47,7 @@
    "type": "short",
    "duration": 35,
    "status": "approved",
-   "note": "Plan: day 3, 6 PM New York time.",
+   "note": "On YouTube. Goes live 5 January, 4:30 AM India time.",
    "play": true
   },
   {
@@ -57,7 +57,7 @@
    "type": "short",
    "duration": 23,
    "status": "approved",
-   "note": "Plan: day 4, 6 PM New York time.",
+   "note": "On YouTube. Goes live 6 January, 4:30 AM India time.",
    "play": true
   },
   {
@@ -67,7 +67,7 @@
    "type": "short",
    "duration": 31,
    "status": "approved",
-   "note": "Plan: day 5, 6 PM New York time.",
+   "note": "On YouTube. Goes live 7 January, 4:30 AM India time.",
    "play": true
   }
  ]
